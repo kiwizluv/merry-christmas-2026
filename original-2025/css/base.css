@@ -1,0 +1,231 @@
+/* =========================
+   BASE STYLES
+   Reset, Typography, Layout, Background layers
+   ========================= */
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+img, svg, video, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- Typography ---------- */
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: var(--line-height-heading);
+  margin: 0 0 var(--space-sm);
+  letter-spacing: 0.2px;
+}
+
+p {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-soft);
+}
+
+small {
+  font-size: var(--font-size-small);
+  color: var(--color-text-soft);
+}
+
+/* ---------- Focus (Accessibility) ---------- */
+:focus-visible {
+  outline: 2px solid rgba(215, 181, 109, 0.8);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* ---------- Background layers ---------- */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+}
+
+.bg__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7, 26, 17, 0.55),
+      rgba(7, 26, 17, 0.85)
+    ),
+    url("../assets/img/bg/christmas-room.png") center / cover no-repeat;
+}
+
+
+.bg__decor {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  filter: blur(45px);
+  opacity: 0.35;
+}
+
+.bg__decor--tl {
+  top: -120px;
+  left: -120px;
+  background: radial-gradient(circle at 30% 30%, rgba(215, 181, 109, 0.9), transparent 55%);
+}
+
+.bg__decor--br {
+  right: -140px;
+  bottom: -160px;
+  background: radial-gradient(circle at 30% 30%, rgba(122, 12, 22, 0.9), transparent 55%);
+}
+
+/* ---------- Snow canvas positioning ---------- */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-base);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* ---------- Sections & spacing ---------- */
+main {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.section {
+  padding: var(--space-2xl) 0;
+}
+
+/* ---------- Utility ---------- */
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Forms ---------- */
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-primary);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+textarea {
+  height: auto;
+  min-height: 110px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(247, 242, 232, 0.45);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: rgba(215, 181, 109, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Simple layout helpers used by pages ---------- */
+.hero--center {
+  min-height: calc(100vh - 90px);
+  display: grid;
+  place-items: center;
+  padding: var(--space-2xl) 0;
+}
+
+/* Prevent text selection weirdness on UI-only stuff */
+.toggle,
+.btn,
+.nav__link {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================
+   FORCE WHITE TEXT (FIX READABILITY)
+   ========================= */
+
+body {
+  color: #ffffff;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff;
+}
+
+/* Paragraphs & text */
+p, span, li, a, small, strong {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Navigation */
+.nav a,
+.nav span,
+.nav li {
+  color: #ffffff;
+}
+
+/* Hero / cards / sections */
+.hero,
+.hero * ,
+.section,
+.section * {
+  color: #ffffff;
+}
+
+/* Buttons (text only, bg tetap) */
+.btn {
+  color: #ffffff;
+}
+
+/* Soft glow for readability */
+h1, h2, h3, p {
+  text-shadow: 0 2px 6px rgba(0,0,0,0.55);
+}

@@ -1,0 +1,222 @@
+/* =========================
+   SURPRISE PAGE STYLES
+   ========================= */
+
+.surprise {
+  padding: var(--space-2xl) 0 var(--space-3xl);
+}
+
+.surprise__wrap {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* ---------- Main Card ---------- */
+.surprise__card {
+  padding: var(--space-2xl);
+  position: relative;
+}
+
+.surprise__badge {
+  margin-bottom: var(--space-md);
+}
+
+.surprise__title {
+  font-size: var(--font-size-h1);
+  margin-bottom: var(--space-xs);
+}
+
+.surprise__accent {
+  color: var(--color-accent);
+}
+
+.surprise__subtitle {
+  margin-bottom: var(--space-lg);
+  max-width: 560px;
+}
+
+/* ---------- Gift Area ---------- */
+.gift-area {
+  margin: var(--space-xl) 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+/* Gift button */
+.gift {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Gift parts */
+.gift__box {
+  position: absolute;
+  inset: 36px 16px 16px;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(122, 12, 22, 0.9), rgba(90, 8, 15, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: var(--shadow-soft);
+}
+
+.gift__lid {
+  position: absolute;
+  top: 18px;
+  left: 10px;
+  right: 10px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(180deg, rgba(215, 181, 109, 0.95), rgba(215, 181, 109, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transform-origin: center bottom;
+}
+
+.gift__ribbon {
+  position: absolute;
+  top: 18px;
+  bottom: 16px;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%);
+  background: rgba(215, 181, 109, 0.9);
+}
+
+.gift__bow {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 46px;
+  height: 22px;
+  transform: translateX(-50%);
+}
+
+.gift__bow::before,
+.gift__bow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(215, 181, 109, 0.9);
+}
+
+.gift__bow::before {
+  left: 0;
+}
+
+.gift__bow::after {
+  right: 0;
+}
+
+/* Gift tap text */
+.gift__tap {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--font-size-small);
+  color: var(--color-text-soft);
+}
+
+/* ---------- Countdown ---------- */
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  color: var(--color-accent);
+  pointer-events: none;
+}
+
+/* ---------- Reveal ---------- */
+.reveal {
+  margin-top: var(--space-xl);
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(215, 181, 109, 0.25);
+  background:
+    radial-gradient(900px 400px at 50% 0%, rgba(215, 181, 109, 0.12), transparent 55%),
+    rgba(255, 255, 255, 0.06);
+}
+
+.reveal__sparkle {
+  text-align: center;
+  margin-bottom: var(--space-sm);
+}
+
+.reveal__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h2);
+  margin-bottom: var(--space-sm);
+}
+
+.reveal__text {
+  margin-bottom: var(--space-md);
+  line-height: 1.7;
+}
+
+.reveal__actions {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-top: var(--space-md);
+}
+
+/* ---------- Note ---------- */
+.surprise__note {
+  margin-top: var(--space-md);
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Side Card ---------- */
+.surprise__side {
+  padding: var(--space-xl);
+}
+
+/* ---------- Motion polish ---------- */
+.surprise__card {
+  animation: slideUp var(--transition-slow) both;
+}
+
+.surprise__side {
+  animation: fadeIn var(--transition-slow) both;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .surprise__wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .surprise__card {
+    padding: var(--space-xl);
+  }
+
+  .surprise__side {
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 520px) {
+  .surprise__title {
+    font-size: 2.1rem;
+  }
+
+  .gift {
+    width: 160px;
+    height: 160px;
+  }
+}

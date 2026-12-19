@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A small Christmas surprise." />
+  <title>Surprise | MerryLove</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/pages/surprise.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+  <!-- Background -->
+  <div class="bg">
+    <div class="bg__gradient"></div>
+    <div class="bg__decor bg__decor--tl"></div>
+    <div class="bg__decor bg__decor--br"></div>
+  </div>
+
+  <!-- Snow -->
+  <canvas id="snowCanvas" class="snow"></canvas>
+
+  <!-- Music -->
+  <audio id="bgm" preload="auto" loop>
+    <source src="../assets/audio/christmas.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Header -->
+  <header class="nav">
+    <a href="landing.html" class="nav__brand">
+      <span class="nav__logo">🎄</span>
+      <span class="nav__text">MerryLove</span>
+    </a>
+
+    <nav class="nav__menu">
+      <a class="nav__link" href="letter.html">Letter</a>
+      <a class="nav__link" href="gallery.html">Gallery</a>
+      <a class="nav__link" href="surprise.html" aria-current="page">Surprise</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button id="snowToggle" class="toggle" aria-pressed="true">
+        <span class="toggle__dot"></span>
+        <span class="toggle__label">Snow</span>
+      </button>
+
+      <button id="musicToggle" class="toggle" aria-pressed="false">
+        <span class="toggle__dot"></span>
+        <span class="toggle__label">Music</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <section class="surprise">
+      <div class="surprise__wrap">
+        <div class="card glass surprise__card">
+
+          <p class="surprise__badge">One last thing 🎁</p>
+
+          <h1 class="surprise__title">
+            A Surprise for <span id="nicknameText" class="surprise__accent">My Love</span>
+          </h1>
+
+          <p class="surprise__subtitle">
+            Tap the gift box gently. I mean it. 🙂
+          </p>
+
+          <!-- Gift Area -->
+          <div class="gift-area" aria-label="Gift box interaction">
+            <button id="giftBtn" class="gift" type="button" aria-label="Open the gift">
+              <div class="gift__lid" aria-hidden="true"></div>
+              <div class="gift__box" aria-hidden="true"></div>
+              <div class="gift__ribbon" aria-hidden="true"></div>
+              <div class="gift__bow" aria-hidden="true"></div>
+              <span class="gift__tap">Tap to open</span>
+            </button>
+
+            <div class="countdown" id="countdown" aria-live="polite" hidden>
+              <span id="countdownNum">3</span>
+            </div>
+          </div>
+
+          <!-- Reveal -->
+          <div class="reveal" id="reveal" hidden>
+            <div class="reveal__sparkle" aria-hidden="true">✨✨✨</div>
+
+            <h2 class="reveal__title">
+                สุขสันต์วันคริสต์มาส <span id="nameText"></span> ❤️
+            </h2>
+
+            <p class="reveal__text">
+              เซอร์ไพรส์ของฉันน่ะเรียบง่ายมาก:
+              <span class="hl">ฉันเลือกคุณ</span>
+              ฉันภูมิใจในตัวคุณ
+              ฉันรู้สึกขอบคุณที่มีคุณ
+              และฉันอยากจะสร้างวันเวลาเล็กๆ
+              ที่สวยงามร่วมกับคุณต่อไป
+            </p>
+
+            <p class="reveal__text">
+              ถ้าเมื่อไหร่ที่คุณรู้สึกเหนื่อย
+              ขอให้จำสิ่งนี้ไว้ -
+              <span class="hl">คุณจะมีพื้นที่ที่ปลอดภัยอยู่กับฉันเสมอ</span>
+            </p>
+
+            <div class="reveal__actions">
+              <a class="btn btn--primary" href="final.html">Go to Final Card</a>
+              <button class="btn btn--secondary" id="replayBtn" type="button">Replay</button>
+            </div>
+          </div>
+
+          <p class="surprise__note">
+            Tip: Turn on music for the full vibe 🎶
+          </p>
+
+        </div>
+
+        <!-- Side card -->
+        <aside class="card glass surprise__side" aria-label="Small note">
+          <div class="mini">
+            <div class="mini__emoji">❄️</div>
+            <h3 class="mini__title">Tiny reminder</h3>
+            <p class="mini__text">
+              This page is interactive — if the snow feels too much, just toggle it off.
+            </p>
+            <a class="btn btn--ghost" href="final.html">Skip to Final</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with love • <span id="year"></span></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/ui/snow.js"></script>
+  <script src="../js/ui/music.js"></script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Load saved data (optional redirect if missing)
+    const fullName = (localStorage.getItem("ml_fullName") || "").trim();
+    const nickname = (localStorage.getItem("ml_nickname") || "").trim();
+
+    if (fullName) document.getElementById("nameText").textContent = fullName;
+    if (nickname) document.getElementById("nicknameText").textContent = nickname;
+
+    // Gift interaction
+    const giftBtn = document.getElementById("giftBtn");
+    const countdown = document.getElementById("countdown");
+    const countdownNum = document.getElementById("countdownNum");
+    const reveal = document.getElementById("reveal");
+    const replayBtn = document.getElementById("replayBtn");
+
+    let opened = false;
+    let timer = null;
+
+    function resetSurprise() {
+      opened = false;
+      reveal.hidden = true;
+      countdown.hidden = true;
+      countdownNum.textContent = "3";
+      giftBtn.disabled = false;
+      giftBtn.classList.remove("gift--open", "gift--shake");
+      giftBtn.querySelector(".gift__tap").textContent = "Tap to open";
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
+
+    function startCountdown() {
+      let n = 3;
+      countdown.hidden = false;
+      countdownNum.textContent = String(n);
+
+      timer = setInterval(() => {
+        n -= 1;
+        countdownNum.textContent = String(n);
+
+        if (n <= 0) {
+          clearInterval(timer);
+          timer = null;
+          countdown.hidden = true;
+          reveal.hidden = false;
+          giftBtn.classList.add("gift--open");
+          giftBtn.querySelector(".gift__tap").textContent = "Opened!";
+        }
+      }, 650);
+    }
+
+    giftBtn.addEventListener("click", () => {
+      if (opened) return;
+      opened = true;
+
+      giftBtn.disabled = true;
+      giftBtn.classList.add("gift--shake");
+      giftBtn.querySelector(".gift__tap").textContent = "Opening…";
+
+      setTimeout(() => {
+        startCountdown();
+      }, 450);
+    });
+
+    replayBtn?.addEventListener("click", resetSurprise);
+
+    // Init state
+    resetSurprise();
+  </script>
+</body>
+</html>

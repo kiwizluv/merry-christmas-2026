@@ -1,0 +1,165 @@
+/* =========================
+   LANDING PAGE STYLES
+   ========================= */
+
+.hero {
+  padding: var(--space-2xl) 0 var(--space-3xl);
+  min-height: calc(100vh - 90px);
+  display: flex;
+  align-items: center;
+}
+
+.hero__card {
+  padding: var(--space-2xl);
+  width: 100%;
+}
+
+.hero__badge {
+  margin-bottom: var(--space-md);
+}
+
+.hero__title {
+  font-size: var(--font-size-h1);
+  margin-bottom: var(--space-sm);
+}
+
+.hero__accent {
+  color: var(--color-accent);
+}
+
+.hero__subtitle {
+  max-width: 620px;
+  margin-bottom: var(--space-lg);
+}
+
+.hero__cta {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+
+.hero__hint {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* ---------- Two-column hero (index.html version) ---------- */
+.hero:not(.hero--center) {
+  gap: var(--space-xl);
+}
+
+.hero__side {
+  width: 100%;
+  max-width: 420px;
+}
+
+.illus {
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+.illus__top {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: var(--space-md);
+  font-size: 1.2rem;
+  opacity: 0.95;
+}
+
+.illus__tree {
+  font-size: 5rem;
+  margin: 10px 0;
+  filter: drop-shadow(0 10px 25px rgba(0,0,0,0.35));
+}
+
+.illus__text {
+  color: var(--color-text-soft);
+}
+
+/* ---------- Feature section (optional) ---------- */
+.section__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.feature {
+  padding: var(--space-xl);
+}
+
+.feature__title {
+  font-size: var(--font-size-h3);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.feature__text {
+  margin: 0;
+}
+
+/* ---------- Center landing (pages/landing.html) ---------- */
+.hero.hero--center {
+  padding: var(--space-3xl) 0;
+}
+
+.hero__note {
+  margin-top: var(--space-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+/* ---------- Animations polish ---------- */
+.hero__card {
+  animation: slideUp var(--transition-slow) both;
+}
+
+.hero__side .illus {
+  animation: fadeIn var(--transition-slow) both;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__side {
+    max-width: 100%;
+  }
+
+  .section__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero__card {
+    padding: var(--space-lg);
+  }
+
+  .hero__title {
+    font-size: 2.1rem;
+  }
+
+  .illus {
+    padding: var(--space-lg);
+  }
+}
+
+.page-landing {
+  color: #ffffff;
+}
+
+.page-landing .hero__card {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.page-landing .hero__card * {
+  color: #ffffff;
+}

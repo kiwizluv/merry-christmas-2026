@@ -1,0 +1,137 @@
+/* =========================
+   FINAL PAGE STYLES
+   ========================= */
+
+.final {
+  padding: var(--space-2xl) 0 var(--space-3xl);
+}
+
+.final__wrap {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* ---------- Main Final Card ---------- */
+.final__card {
+  padding: var(--space-2xl);
+  position: relative;
+}
+
+.final__badge {
+  margin-bottom: var(--space-md);
+}
+
+.final__title {
+  font-size: var(--font-size-h1);
+  margin-bottom: var(--space-sm);
+}
+
+.final__accent {
+  color: var(--color-accent);
+}
+
+.final__subtitle {
+  margin-bottom: var(--space-lg);
+  max-width: 520px;
+}
+
+/* Message block */
+.final__message p {
+  margin-bottom: var(--space-md);
+  line-height: 1.7;
+}
+
+.final__message .hl {
+  font-weight: 600;
+}
+
+/* Stamp */
+.final__stamp {
+  margin-top: var(--space-xl);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--color-border);
+}
+
+.final__stampIcon {
+  color: var(--color-accent);
+}
+
+.final__stampText {
+  font-size: var(--font-size-small);
+  color: var(--color-text-soft);
+}
+
+/* ---------- Action Panel ---------- */
+.final__panel {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.panel__title {
+  font-size: var(--font-size-h3);
+}
+
+.panel__text {
+  font-size: var(--font-size-body);
+}
+
+.panel__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.panel__actions .btn {
+  width: 100%;
+}
+
+.panel__note {
+  margin-top: var(--space-sm);
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  min-height: 1.2em;
+}
+
+/* ---------- Animation polish ---------- */
+.final__card {
+  animation: fadeIn var(--transition-slow) both;
+}
+
+.final__panel {
+  animation: slideUp var(--transition-slow) both;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .final__wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .final__card {
+    padding: var(--space-xl);
+  }
+
+  .final__panel {
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 520px) {
+  .final__title {
+    font-size: 2.1rem;
+  }
+
+  .final__card {
+    padding: var(--space-lg);
+  }
+}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Our little memories together." />
+  <title>Memories | MerryLove</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/pages/gallery.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+  <!-- Background -->
+  <div class="bg">
+    <div class="bg__gradient"></div>
+    <div class="bg__decor bg__decor--tl"></div>
+    <div class="bg__decor bg__decor--br"></div>
+  </div>
+
+  <!-- Snow -->
+  <canvas id="snowCanvas" class="snow"></canvas>
+
+  <!-- Music -->
+  <audio id="bgm" preload="auto" loop>
+    <source src="../assets/audio/christmas.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Header -->
+  <header class="nav">
+    <a href="landing.html" class="nav__brand">
+      <span class="nav__logo">🎄</span>
+      <span class="nav__text">MerryLove</span>
+    </a>
+
+    <nav class="nav__menu">
+      <a class="nav__link" href="letter.html">Letter</a>
+      <a class="nav__link" href="gallery.html" aria-current="page">Gallery</a>
+      <a class="nav__link" href="surprise.html">Surprise</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button id="snowToggle" class="toggle" aria-pressed="true">
+        <span class="toggle__dot"></span>
+        <span class="toggle__label">Snow</span>
+      </button>
+
+      <button id="musicToggle" class="toggle" aria-pressed="false">
+        <span class="toggle__dot"></span>
+        <span class="toggle__label">Music</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <section class="gallery">
+      <div class="gallery__grid">
+
+        <button class="photo-card"
+          data-src="../assets/img/gallery/1.png"
+          data-caption="A moment I’ll always remember 🤍">
+          <img src="../assets/img/gallery/1.png" alt="Memory 1" />
+          <span class="photo-card__overlay">Tap to view</span>
+        </button>
+
+        <button class="photo-card"
+          data-src="../assets/img/gallery/2.png"
+          data-caption="One of my favorite days with you ✨">
+          <img src="../assets/img/gallery/2.png" alt="Memory 2" />
+          <span class="photo-card__overlay">Tap to view</span>
+        </button>
+
+        <button class="photo-card"
+          data-src="../assets/img/gallery/3.png"
+          data-caption="Just us, just happy 💛">
+          <img src="../assets/img/gallery/3.png" alt="Memory 3" />
+          <span class="photo-card__overlay">Tap to view</span>
+        </button>
+
+        <button class="photo-card"
+          data-src="../assets/img/gallery/4.png"
+          data-caption="I’m grateful for moments like this 🌷">
+          <img src="../assets/img/gallery/4.png" alt="Memory 4" />
+          <span class="photo-card__overlay">Tap to view</span>
+        </button>
+
+        <button class="photo-card"
+          data-src="../assets/img/gallery/5.png"
+          data-caption="A simple memory, but very special ❤️">
+          <img src="../assets/img/gallery/5.png" alt="Memory 5" />
+          <span class="photo-card__overlay">Tap to view</span>
+        </button>
+
+        <button class="photo-card"
+          data-src="../assets/img/gallery/6.png"
+          data-caption="And many more memories to come 🎄">
+          <img src="../assets/img/gallery/6.png" alt="Memory 6" />
+          <span class="photo-card__overlay">Tap to view</span>
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__overlay" id="modalOverlay"></div>
+    <div class="modal__content card glass">
+      <button class="modal__close" id="modalClose" aria-label="Close">✕</button>
+      <img id="modalImg" src="" alt="Memory preview" />
+      <p id="modalCaption" class="modal__caption"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with love • <span id="year"></span></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/ui/snow.js"></script>
+  <script src="../js/ui/music.js"></script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Load nickname
+    const nickname = localStorage.getItem("ml_nickname");
+    if (nickname) {
+      document.getElementById("nicknameText").textContent = nickname;
+    }
+
+    // Modal logic
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalCaption = document.getElementById("modalCaption");
+    const modalClose = document.getElementById("modalClose");
+    const modalOverlay = document.getElementById("modalOverlay");
+
+    document.querySelectorAll(".photo-card").forEach(card => {
+      card.addEventListener("click", () => {
+        modalImg.src = card.dataset.src;
+        modalCaption.textContent = card.dataset.caption;
+        modal.hidden = false;
+      });
+    });
+
+    function closeModal() {
+      modal.hidden = true;
+      modalImg.src = "";
+      modalCaption.textContent = "";
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", closeModal);
+  </script>
+</body>
+</html>

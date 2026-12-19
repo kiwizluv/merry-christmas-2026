@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="An interactive Christmas greeting website made with love." />
+  <title>Christmas Love Card</title>
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/pages/landing.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Background -->
+  <div class="bg">
+    <div class="bg__gradient"></div>
+    <div class="bg__decor bg__decor--tl"></div>
+    <div class="bg__decor bg__decor--br"></div>
+  </div>
+
+  <!-- Snow Effect -->
+  <canvas id="snowCanvas" class="snow"></canvas>
+
+  <!-- Background Music -->
+  <audio id="bgm" preload="auto" loop>
+    <source src="assets/audio/christmas.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <a class="nav__brand" href="index.html">
+      <span class="nav__logo">🎄</span>
+      <span class="nav__text">MerryLove</span>
+    </a>
+
+    <nav class="nav__menu">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="pages/gallery.html" class="nav__link">Gallery</a>
+      <a href="pages/letter.html" class="nav__link">Letter</a>
+      <a href="pages/surprise.html" class="nav__link">Surprise</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button id="snowToggle" class="toggle" aria-pressed="true">
+        <span class="toggle__dot"></span>
+        <span class="toggle__label">Snow</span>
+      </button>
+
+      <button id="musicToggle" class="toggle" aria-pressed="false">
+        <span class="toggle__dot"></span>
+        <span class="toggle__label">Music</span>
+      </button>
+
+      <a href="pages/letter.html" class="btn btn--primary">Start</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section class="hero">
+      <div class="hero__card card glass">
+        <p class="hero__badge">Made just for you ✨</p>
+
+        <h1 class="hero__title">
+          Merry Christmas, <span class="hero__accent">My Love</span> 🎄
+        </h1>
+
+        <p class="hero__subtitle">
+          I made this little website just for you.
+          There’s a letter, some memories, and a small surprise waiting at the end.
+        </p>
+
+        <div class="hero__cta">
+          <a href="pages/letter.html" class="btn btn--primary">Begin</a>
+          <a href="pages/gallery.html" class="btn btn--secondary">View Memories</a>
+        </div>
+
+        <div class="hero__hint">
+          <span class="pill">❄️ Snow can be turned off</span>
+          <span class="pill">🎶 Music is optional</span>
+          <span class="pill">💛 Personal & heartfelt</span>
+        </div>
+      </div>
+
+      <div class="hero__side">
+        <div class="illus card glass">
+          <div class="illus__top">
+            <span>🎁</span>
+            <span>⭐</span>
+            <span>❄️</span>
+          </div>
+          <div class="illus__tree">🎄</div>
+          <div class="illus__text">A little Christmas surprise</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__grid">
+        <article class="feature card glass">
+          <h3>Personalized</h3>
+          <p>Use their name and a special nickname to make it truly yours.</p>
+        </article>
+
+        <article class="feature card glass">
+          <h3>Memories</h3>
+          <p>A gallery of moments you cherish together.</p>
+        </article>
+
+        <article class="feature card glass">
+          <h3>Final Surprise</h3>
+          <p>A gift at the end — just for them.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with love • <span id="year"></span></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/ui/snow.js"></script>
+  <script src="js/ui/music.js"></script>
+  <script src="js/pages/landing.js"></script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

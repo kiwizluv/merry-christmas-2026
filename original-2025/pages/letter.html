@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A Christmas letter made with love." />
+  <title>Letter | MerryLove</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/pages/letter.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+  <!-- Background -->
+  <div class="bg">
+    <div class="bg__gradient"></div>
+    <div class="bg__decor bg__decor--tl"></div>
+    <div class="bg__decor bg__decor--br"></div>
+  </div>
+
+  <!-- Snow -->
+  <canvas id="snowCanvas" class="snow"></canvas>
+
+  <!-- Music -->
+  <audio id="bgm" preload="auto" loop>
+    <source src="../assets/audio/christmas.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Header -->
+  <header class="nav">
+    <a href="landing.html" class="nav__brand">
+      <span class="nav__logo">🎄</span>
+      <span class="nav__text">MerryLove</span>
+    </a>
+
+    <nav class="nav__menu">
+      <a class="nav__link" href="landing.html">Home</a>
+      <a class="nav__link" href="gallery.html">Gallery</a>
+      <a class="nav__link" href="surprise.html">Surprise</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button id="snowToggle" class="toggle" aria-pressed="true">
+        <span class="toggle__dot"></span>
+        <span class="toggle__label">Snow</span>
+      </button>
+
+      <button id="musicToggle" class="toggle" aria-pressed="false">
+        <span class="toggle__dot"></span>
+        <span class="toggle__label">Music</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <section class="letter">
+      <div class="letter__wrap">
+        <div class="card glass letter__card">
+          <p class="letter__badge">A letter for you ✨</p>
+
+          <h1 class="letter__title">
+            For <span id="nicknameText" class="letter__accent">My Love</span> 🎄
+          </h1>
+
+          <p class="letter__subtitle">
+            Read slowly… and smile for me.
+          </p>
+
+          <!-- Letter Content -->
+          <div class="letter__paper" role="article" aria-label="Christmas love letter">
+            <p class="letter__line">
+              ถึง my babyy nune,
+            </p>
+
+            <p class="letter__line">
+              สุขสันต์วันคริสต์มาส หากฉันสามารถห่อของขวัญสักชิ้นให้คุณได้
+              สิ่งนั้นจะเป็น <span class="hl">ความสงบสุข</span> ในใจคุณ
+              <span class="hl">ความอบอุ่น</span> ในหัวใจ
+              และคำเตือนที่แสนอ่อนโยนว่า…
+              คุณเป็นคนที่ <span class="hl">ได้รับความรักอย่างสุดซึ้ง</span>
+            </p>
+
+            <p class="letter__line">
+              ขอบคุณที่เป็นคนที่ทำให้วันธรรมดาๆ รู้สึกอ่อนโยนขึ้น
+              และขอบคุณที่เปลี่ยนช่วงเวลาเล็กๆ
+              ให้กลายเป็นความทรงจำที่ฉันอยากเก็บรักษาไว้ตลอดไป
+            </p>
+
+            <p class="letter__line">
+              ฉันรักที่ชีวิตมีคุณอยู่ด้วย -
+              ไม่ได้หวือหวา แต่สวยงามเหลือเกิน
+              วิธีที่คุณใส่ใจ วิธีที่คุณพยายาม
+              และวิธีที่คุณยังคงอยู่เคียงข้างกัน
+            </p>
+
+            <p class="letter__line">
+              คริสต์มาสปีนี้ พรของฉันนั้นเรียบง่าย:
+              ขอให้คุณรู้สึกปลอดภัย มีคนสนับสนุน
+              และภูมิใจในตัวเอง
+              และเมื่อใดก็ตามที่ชีวิตรู้สึกหนักอึ้ง
+              ฉันหวังว่าคุณจะจำไว้ว่า -
+              <span class="hl">คุณไม่ต้องแบกมันไว้เพียงลำพัง</span>
+            </p>
+
+            <p class="letter__line">
+              ฉันรู้สึกขอบคุณที่มีคุณ
+              ฉันภูมิใจในตัวคุณ
+              และฉันเลือกคุณ -
+              ทั้งในวันนี้ พรุ่งนี้
+              และทุกๆ วันที่อยู่ระหว่างนั้น
+            </p>
+
+            <p class="letter__line">
+              ด้วยรักทั้งหมดที่มี,<br />
+              - Your Babyy, William Luvianus
+            </p>
+
+          </div>
+
+          <div class="letter__actions">
+            <a class="btn btn--primary" href="gallery.html">Continue to Memories</a>
+          </div>
+
+          <p class="letter__note">
+            Tip: turn on music for extra cozy vibes 🎶
+          </p>
+        </div>
+
+        <!-- Side Card (optional) -->
+        <aside class="card glass letter__side" aria-label="Small note">
+          <div class="mini">
+            <div class="mini__emoji">🎁</div>
+            <h3 class="mini__title">One more thing…</h3>
+            <p class="mini__text">
+              There’s a surprise waiting at the end.
+              Don’t skip it, okay? 🙂
+            </p>
+            <a class="btn btn--ghost" href="surprise.html">Go to Surprise</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with love • <span id="year"></span></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/ui/snow.js"></script>
+  <script src="../js/ui/music.js"></script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Load saved data
+    const fullName = (localStorage.getItem("ml_fullName") || "").trim();
+    const nickname = (localStorage.getItem("ml_nickname") || "").trim();
+
+  </script>
+</body>
+</html>

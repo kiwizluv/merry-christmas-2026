@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Our second Christmas — a little world made with love, from Indonesia to Thailand." />
+<meta name="theme-color" content="#06170f" />
+<meta name="robots" content="noindex" />
+<title>Merry Christmas, My Love 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Mali:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================
+   TOKENS — same palette as the 2025 original, refined
+   ========================================================= */
+:root{
+  --green-900:#06170f; --green-800:#0B2D1A; --green-700:#0F3B24; --green-500:#1f6b43;
+  --wine:#7A0C16; --wine-2:#a3162a; --gold:#D7B56D; --gold-2:#f3dca0;
+  --cream:#F7F2E8; --cream-soft:rgba(247,242,232,.8); --cream-mute:rgba(247,242,232,.58);
+  --line:rgba(255,255,255,.14);
+  --f-head:"Playfair Display","Noto Sans Thai",serif;
+  --f-body:"Inter","Noto Sans Thai",system-ui,sans-serif;
+  --f-thai:"Noto Sans Thai","Inter",sans-serif;
+  --f-hand:"Mali","Caveat",cursive;
+  --f-script:"Caveat","Mali",cursive;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --nav-h:64px; --dots-h:70px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--f-body);color:var(--cream);background:var(--green-900);overflow:hidden;-webkit-font-smoothing:antialiased}
+html[lang="th"] body{line-height:1.6}
+img{display:block;max-width:100%}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
+
+/* ============ BACKGROUND ============ */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg__photo{position:absolute;inset:-30px;background:url("images/christmas-room.jpg") center/cover no-repeat;filter:blur(7px) saturate(1.1);transform:scale(1.05);transition:filter 1.2s var(--ease),transform 1.2s var(--ease)}
+body[data-scene="home"] .bg__photo{filter:blur(0) saturate(1.1);transform:scale(1)}
+.bg__shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(215,181,109,.18),transparent 55%),linear-gradient(180deg,rgba(6,23,15,.55) 0%,rgba(6,23,15,.74) 45%,rgba(6,23,15,.95) 100%)}
+.bg__glow{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(70px);opacity:.35;animation:float 14s ease-in-out infinite}
+.bg__glow--a{top:-160px;left:-160px;background:radial-gradient(circle,rgba(215,181,109,.9),transparent 60%)}
+.bg__glow--b{bottom:-200px;right:-180px;background:radial-gradient(circle,rgba(163,22,42,.9),transparent 60%);animation-delay:-7s}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.08)}}
+#snow,#fx{position:fixed;inset:0;pointer-events:none}
+#snow{z-index:1;transition:opacity .6s}
+#fx{z-index:80}
+
+/* ============ STRING LIGHTS ============ */
+.lights{position:fixed;top:0;left:0;right:0;height:70px;z-index:5;pointer-events:none;transition:opacity .6s}
+.lights svg{position:absolute;inset:0;width:100%;height:100%}
+.bulb{position:absolute;width:11px;height:17px;border-radius:50% 50% 45% 45%;transform:translate(-50%,0);background:var(--c);box-shadow:0 0 6px 2px var(--c),0 0 22px 6px color-mix(in srgb,var(--c) 45%,transparent);animation:twinkle var(--d,2.4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.bulb::before{content:"";position:absolute;top:-5px;left:50%;width:7px;height:6px;transform:translateX(-50%);background:#2c3b30;border-radius:2px}
+@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.7)}}
+
+/* ============ NAV ============ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 clamp(12px,4vw,34px);padding-top:env(safe-area-inset-top);transition:opacity .6s}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--f-head);font-weight:700;font-size:1.12rem;padding:6px 0;white-space:nowrap}
+.brand__logo{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.brand b{text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.tools{display:flex;gap:7px}
+.tool{display:flex;align-items:center;gap:7px;height:38px;padding:0 12px 0 10px;border-radius:99px;border:1px solid var(--line);background:rgba(6,23,15,.5);backdrop-filter:blur(12px);font-size:.82rem;font-weight:600;transition:background .25s,border-color .25s,transform .2s}
+.tool:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.tool__dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+.tool[aria-pressed="true"]{border-color:rgba(215,181,109,.55)}
+.tool[aria-pressed="true"] .tool__dot{background:var(--gold);box-shadow:0 0 0 4px rgba(215,181,109,.2)}
+.eq{display:none;gap:2px;align-items:flex-end;height:12px}
+.eq i{width:2px;background:var(--gold);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+.tool[aria-pressed="true"] .eq{display:flex}
+.tool[aria-pressed="true"] .tool__dot.music{display:none}
+.lang{display:flex;padding:3px;border-radius:99px;border:1px solid var(--line);background:rgba(6,23,15,.5);backdrop-filter:blur(12px)}
+.lang button{height:30px;padding:0 10px;border-radius:99px;font-size:.78rem;font-weight:700;color:var(--cream-mute)}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#2b1d05}
+@media (max-width:620px){.tool__label{display:none}.tool{padding:0 10px}.brand b{display:none}}
+
+/* ============ PROGRESS DOTS ============ */
+.dots{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:6px;border-radius:99px;background:rgba(6,23,15,.6);border:1px solid var(--line);backdrop-filter:blur(14px);transition:opacity .5s;max-width:calc(100% - 16px)}
+body[data-scene="gate"] .dots,body[data-scene="gate"] .nav,body[data-scene="gate"] .lights{opacity:0;pointer-events:none}
+.dot{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:99px;font-size:.78rem;font-weight:600;color:var(--cream-mute);transition:.35s var(--ease);white-space:nowrap}
+.dot b{font-size:.95rem}
+.dot span{display:none}
+.dot:hover{color:var(--cream);background:rgba(255,255,255,.06)}
+.dot[aria-current="step"]{background:linear-gradient(135deg,var(--wine-2),var(--wine));color:#fff;box-shadow:0 6px 18px rgba(122,12,22,.45)}
+@media (min-width:980px){.dot span{display:inline}}
+@media (max-width:400px){.dot{padding:0 8px}}
+
+/* ============ SCENES ============ */
+.scene{position:fixed;inset:0;z-index:10;overflow-y:auto;overflow-x:hidden;padding:calc(var(--nav-h) + 34px) clamp(16px,5vw,48px) calc(var(--dots-h) + 44px);opacity:0;visibility:hidden;transform:translateY(26px) scale(.985);transition:opacity .7s var(--ease),transform .9s var(--ease),visibility 0s linear .7s;scrollbar-width:thin;scrollbar-color:rgba(215,181,109,.4) transparent}
+.scene.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--ease) .15s,transform 1s var(--ease) .15s,visibility 0s}
+.scene.is-leaving{transform:translateY(-22px) scale(.985)}
+.wrap{max-width:1120px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid var(--line);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-radius:28px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;font-size:.8rem;font-weight:600;letter-spacing:.3px;color:var(--gold-2);background:rgba(215,181,109,.12);border:1px solid rgba(215,181,109,.3)}
+.h1{font-family:var(--f-head);font-weight:700;font-size:clamp(2.4rem,6.2vw,4.6rem);line-height:1.06;margin:18px 0 16px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.h2{font-family:var(--f-head);font-weight:700;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.15;margin:14px 0 10px;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+html[lang="th"] .h1,html[lang="th"] .h2{line-height:1.3}
+.accent{font-style:italic;background:linear-gradient(100deg,var(--gold-2),var(--gold) 45%,#e6a35a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.sub{color:var(--cream-soft);font-size:clamp(1rem,1.6vw,1.1rem);line-height:1.7;max-width:58ch;margin:0}
+.head{text-align:center;margin-bottom:clamp(22px,4vw,38px)}
+.head .sub{margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:600;font-size:.96rem;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s,background .25s,opacity .25s;white-space:nowrap}
+.btn--primary{background:linear-gradient(135deg,#c41d33,var(--wine));color:#fff;box-shadow:0 12px 30px -8px rgba(196,29,51,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn--primary:hover{transform:translateY(-2px)}
+.btn--gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#2b1d05;box-shadow:0 12px 30px -10px rgba(215,181,109,.7)}
+.btn--gold:hover{transform:translateY(-2px)}
+.btn--ghost{border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.btn--ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.center{justify-content:center}
+.next-row{margin-top:38px}
+.tip{margin-top:14px;font-size:.84rem;color:var(--cream-mute);text-align:center}
+.scene [data-in]{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.scene.is-active [data-in]{opacity:1;transform:none;transition-delay:calc(.25s + var(--i,0) * .12s)}
+
+/* ============ GATE ============ */
+#gate{display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at center,rgba(6,23,15,.5),rgba(6,23,15,.95))}
+.gate{text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.globe-wrap{animation:bob 4s ease-in-out infinite}
+.globe-wrap.shaking{animation:gshake .12s linear infinite}
+@keyframes bob{50%{translate:0 -10px}}
+@keyframes gshake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-6px,2px) rotate(-5deg)}75%{transform:translate(6px,-2px) rotate(5deg)}}
+.globe{position:relative;width:min(250px,62vw);aspect-ratio:1;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),rgba(255,255,255,.06) 32%,rgba(255,255,255,.03) 60%,rgba(215,181,109,.18) 100%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 -20px 50px rgba(215,181,109,.18),0 30px 80px rgba(0,0,0,.6),0 0 0 10px rgba(255,255,255,.03);overflow:hidden;touch-action:none}
+.globe__scene{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:2px;font-size:min(80px,20vw);filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.globe__scene small{font-size:.42em;margin-bottom:.1em}
+.globe__floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#f7f2e8,#d9d2c3);border-radius:0 0 50% 50%/0 0 100% 100%}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.globe__base{width:min(200px,50vw);height:40px;margin:-34px auto 0;border-radius:12px 12px 22px 22px;background:linear-gradient(#8a1020,#4d0710);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 14px 30px rgba(0,0,0,.5);display:grid;place-items:center;font-family:var(--f-script);font-size:1.2rem;color:var(--gold-2);position:relative;z-index:2}
+.gate__title{font-family:var(--f-head);font-size:clamp(1.6rem,4vw,2.3rem);margin:8px 0 0}
+.gate__hint{color:var(--cream-mute);font-size:.9rem;margin:0}
+.shakebar{width:min(220px,60vw);height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.shakebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff6b7d);border-radius:9px;transition:width .15s}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(196,29,51,.5),0 12px 30px -8px rgba(196,29,51,.7)}50%{box-shadow:0 0 0 12px rgba(196,29,51,0),0 12px 30px -8px rgba(196,29,51,.7)}}
+
+/* ============ HOME ============ */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,64px);align-items:center}
+.hero .row{margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px;max-width:520px}
+.stat{padding:14px 12px;border-radius:18px;text-align:center}
+.stat b{display:block;font-family:var(--f-head);font-size:1.6rem;color:var(--gold-2);line-height:1.1}
+.stat span{font-size:.74rem;color:var(--cream-mute);font-weight:600}
+.frame{position:relative;justify-self:center;width:min(420px,100%);padding:14px 14px 56px;background:#fbf7ef;border-radius:6px;transform:rotate(3deg);box-shadow:0 40px 80px -20px rgba(0,0,0,.75);transition:transform .6s var(--ease)}
+.frame:hover{transform:rotate(0) scale(1.02)}
+.frame img{aspect-ratio:4/3.4;object-fit:cover;border-radius:2px;width:100%}
+.frame figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--f-script);font-size:1.5rem;color:#5a1a20}
+.frame__tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(-4deg);background:rgba(215,181,109,.55);border-radius:3px}
+.frame__bow{position:absolute;top:-30px;right:-22px;font-size:2.6rem;transform:rotate(18deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.clock{margin-top:14px;font-size:.84rem;color:var(--cream-mute)}
+.clock b{color:var(--cream);font-variant-numeric:tabular-nums}
+@media (max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.hero .sub{margin:0 auto}.hero .row{justify-content:center}.stats{margin-left:auto;margin-right:auto}.frame{width:min(320px,84%);order:-1}}
+
+/* ============ 12 DAYS (advent doors) ============ */
+.advent{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.8vw,18px);perspective:1200px}
+@media (max-width:760px){.advent{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:440px){.advent{grid-template-columns:repeat(2,1fr)}}
+.door{position:relative;aspect-ratio:1/1.08;border-radius:18px;cursor:pointer}
+.door__inside{position:absolute;inset:0;border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:linear-gradient(160deg,#fbf7ef,#f1e6cf);color:#4a2a22;box-shadow:inset 0 0 0 1px rgba(122,12,22,.15),inset 0 6px 20px rgba(0,0,0,.12)}
+.door__inside .ic{font-size:1.7rem}
+.door__inside p{margin:0;font-family:var(--f-hand);font-size:clamp(.8rem,1.4vw,.92rem);line-height:1.45}
+.door__front{position:absolute;inset:0;border-radius:18px;transform-origin:left center;transition:transform 1s var(--ease),box-shadow 1s;backface-visibility:hidden;display:grid;place-items:center;
+  background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 14px 30px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.12)}
+.door__front::before{content:"";position:absolute;inset:8px;border-radius:12px;border:1.5px dashed rgba(243,220,160,.45)}
+.door__front::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 6px rgba(243,220,160,.8)}
+.door__num{font-family:var(--f-head);font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;color:var(--gold-2);text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.door__deco{position:absolute;top:10px;left:12px;font-size:.95rem;opacity:.9}
+.door:hover .door__front{transform:rotateY(-14deg)}
+.door.open .door__front{transform:rotateY(-108deg);box-shadow:none;pointer-events:none}
+.door.open{cursor:default}
+.advent-progress{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:.88rem;color:var(--cream-soft)}
+.advent-progress .bar{width:min(260px,50vw);height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.advent-progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff6b7d);transition:width .6s var(--ease)}
+
+/* ============ LETTER ============ */
+.tabs{display:inline-flex;padding:4px;border-radius:99px;background:rgba(6,23,15,.5);border:1px solid var(--line);margin:0 auto 22px;gap:2px}
+.tabs button{height:40px;padding:0 16px;border-radius:99px;font-size:.88rem;font-weight:600;color:var(--cream-mute)}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,#c41d33,var(--wine));color:#fff}
+.letter-col{max-width:780px;margin:0 auto;width:100%}
+.envelope-wrap{display:grid;place-items:center;padding:12px 0 64px}
+.envelope{position:relative;width:min(440px,88vw);aspect-ratio:1.55;cursor:pointer;transition:transform .5s var(--ease)}
+.envelope:hover{transform:translateY(-4px) rotate(-1deg)}
+.env__back{position:absolute;inset:0;border-radius:12px;background:linear-gradient(160deg,#9b1527,#6b0a14);box-shadow:0 30px 60px -18px rgba(0,0,0,.7)}
+.env__front{position:absolute;inset:0;border-radius:12px;z-index:3;background:linear-gradient(160deg,#a3182b,#7d0f1d);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env__front::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(0,0,0,.18) 49.6%,transparent 50%) left/50.5% 100% no-repeat,linear-gradient(to top left,rgba(0,0,0,.18) 49.6%,transparent 50%) right/50.5% 100% no-repeat}
+.env__front::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56%;background:linear-gradient(to top,#a01729,#8f1324);clip-path:polygon(0 100%,50% 8%,100% 100%)}
+.env__flap{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(#b41d31,#8d1223);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .8s var(--ease),z-index 0s .4s;border-radius:12px 12px 0 0}
+.env__seal{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:5;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;background:radial-gradient(circle at 35% 30%,#f3dca0,#c79a43 55%,#8f6a22);box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 -3px 6px rgba(0,0,0,.25),inset 0 2px 3px rgba(255,255,255,.5);transition:transform .5s var(--ease),opacity .4s}
+.env__peek{position:absolute;left:7%;right:7%;top:8%;bottom:8%;background:#fbf7ef;border-radius:6px;z-index:2;transition:transform .9s var(--ease) .35s;display:grid;place-items:center;color:#7a0c16;font-family:var(--f-script);font-size:1.5rem}
+.env__label{position:absolute;bottom:-46px;left:0;right:0;text-align:center;font-size:.9rem;color:var(--cream-mute)}
+.envelope.old .env__back{background:linear-gradient(160deg,#5b4a35,#3a2d1f)}
+.envelope.old .env__front{background:linear-gradient(160deg,#6d5940,#4a3b28)}
+.envelope.old .env__flap{background:linear-gradient(#7a6548,#56442e)}
+.envelope.open .env__flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .env__seal{transform:translate(-50%,-50%) scale(0) rotate(90deg);opacity:0}
+.envelope.open .env__peek{transform:translateY(-38%)}
+.envelope.gone{animation:envGone .7s var(--ease) forwards}
+@keyframes envGone{to{opacity:0;transform:translateY(40px) scale(.9)}}
+.paper{display:none;position:relative;background:#fbf7ef;color:#3a2a22;border-radius:18px;padding:clamp(26px,5vw,54px) clamp(22px,5vw,58px);box-shadow:0 40px 90px -25px rgba(0,0,0,.8);background-image:repeating-linear-gradient(transparent 0 37px,rgba(122,12,22,.08) 37px 38px);background-position:0 18px}
+.paper.old{background-color:#f4ead6;filter:sepia(.12)}
+.paper.show{display:block;animation:paperIn 1s var(--ease)}
+@keyframes paperIn{from{opacity:0;transform:translateY(40px) rotate(-1deg)}}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:clamp(14px,3vw,34px);width:2px;background:rgba(196,29,51,.25)}
+.paper__corner{position:absolute;top:-18px;right:22px;font-size:2.3rem;transform:rotate(14deg)}
+.paper__title{font-family:var(--f-head);color:#7a0c16;font-size:clamp(1.6rem,3.4vw,2.2rem);margin:0 0 4px}
+.paper__sub{font-family:var(--f-script);font-size:1.35rem;color:#9a6a2f;margin:0 0 20px}
+.paper .ln{font-family:var(--f-hand);font-size:clamp(1.02rem,1.9vw,1.13rem);line-height:2.05;margin:0 0 14px;opacity:0;transform:translateY(10px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.paper .ln.in{opacity:1;transform:none}
+.paper .hl{background:linear-gradient(transparent 55%,rgba(215,181,109,.5) 55%);padding:0 2px;font-weight:500}
+.paper .sign{font-family:var(--f-script);font-size:1.7rem;color:#7a0c16;display:inline-block;margin-top:4px}
+.paper__stamp{position:absolute;bottom:22px;right:26px;font-family:var(--f-head);font-size:.75rem;letter-spacing:2px;color:rgba(122,12,22,.55);border:2px solid rgba(122,12,22,.4);border-radius:50%;width:84px;height:84px;display:grid;place-items:center;text-align:center;transform:rotate(-14deg);line-height:1.2}
+.letter-next{margin-top:26px;display:none}
+.letter-next.show{display:flex;animation:paperIn .8s var(--ease)}
+
+/* ============ TREE ============ */
+.tree-layout{display:grid;grid-template-columns:1fr 340px;gap:clamp(20px,4vw,40px);align-items:center}
+@media (max-width:880px){.tree-layout{grid-template-columns:1fr}}
+.tree-stage{position:relative;width:min(400px,86vw);aspect-ratio:.82;margin:0 auto}
+.tree-stage svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.tree-star{position:absolute;left:50%;top:-1%;transform:translate(-50%,0) scale(.85);font-size:clamp(2.6rem,7vw,3.4rem);filter:grayscale(1) brightness(.6);transition:filter 1s,transform 1s var(--ease)}
+.tree-stage.done .tree-star{filter:drop-shadow(0 0 24px rgba(255,220,120,1)) drop-shadow(0 0 50px rgba(255,200,80,.8));transform:translate(-50%,0) scale(1.15);animation:starPulse 2s ease-in-out infinite 1s}
+@keyframes starPulse{50%{transform:translate(-50%,0) scale(1.25)}}
+.slot{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(243,220,160,.35);transition:border-color .3s}
+.slot.filled{border-color:transparent}
+.orn{display:block;width:44px;height:44px;border-radius:50%;position:relative;flex:0 0 auto;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),var(--oc) 34%,color-mix(in srgb,var(--oc) 60%,#000) 100%);box-shadow:0 6px 14px rgba(0,0,0,.45),0 0 18px color-mix(in srgb,var(--oc) 50%,transparent);transition:transform .25s var(--ease)}
+.orn::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:8px;transform:translateX(-50%);background:linear-gradient(#e9cf8a,#b38a3e);border-radius:3px}
+.slot .orn{width:100%;height:100%;animation:ornIn .5s var(--ease)}
+@keyframes ornIn{from{transform:scale(.3)}}
+.orn-fly{position:fixed;z-index:85;pointer-events:none;transition:left .75s cubic-bezier(.5,0,.3,1),top .75s cubic-bezier(.5,-0.4,.3,1),width .75s,height .75s}
+.tree-panel{padding:26px}
+.tree-panel h3{font-family:var(--f-head);font-size:1.35rem;margin:0 0 6px}
+.tree-panel p{color:var(--cream-soft);font-size:.92rem;line-height:1.6;margin:0 0 16px}
+.tray{display:flex;flex-wrap:wrap;gap:16px 14px;justify-content:center;padding:18px 6px 6px}
+.tray button{padding:6px;border-radius:50%}
+.tray button:hover .orn{transform:translateY(-4px) scale(1.08)}
+.tray button.used{visibility:hidden}
+.tray:not(:has(button:not(.used))){display:none}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;min-height:36px;justify-content:center}
+.word{padding:6px 12px;border-radius:99px;font-size:.84rem;font-weight:600;background:rgba(215,181,109,.14);border:1px solid rgba(215,181,109,.35);color:var(--gold-2);animation:paperIn .6s var(--ease)}
+.tree-done{display:none;margin-top:18px;padding:16px;border-radius:16px;background:rgba(215,181,109,.1);border:1px solid rgba(215,181,109,.35);text-align:center;font-family:var(--f-hand);line-height:1.7}
+.tree-done.show{display:block;animation:paperIn .8s var(--ease)}
+
+/* ============ MEMORIES ============ */
+.polaroids{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,34px) clamp(14px,2.4vw,28px);padding-top:16px}
+@media (max-width:820px){.polaroids{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.polaroids{grid-template-columns:1fr}}
+.polaroid{position:relative;padding:12px 12px 50px;background:#fbf7ef;border-radius:4px;text-align:left;box-shadow:0 24px 50px -18px rgba(0,0,0,.8);transform:rotate(var(--r));transform-origin:50% -10px;transition:transform .5s var(--ease),box-shadow .5s;animation:sway 6s ease-in-out infinite;animation-delay:var(--sd)}
+@keyframes sway{50%{transform:rotate(calc(var(--r) * -0.6))}}
+.polaroid:hover,.polaroid:focus-visible{animation-play-state:paused;transform:rotate(0) translateY(-8px) scale(1.03);z-index:2}
+.polaroid img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2px;background:#ddd}
+.polaroid figcaption{position:absolute;left:12px;right:12px;bottom:10px;font-family:var(--f-script);font-size:1.3rem;line-height:1.1;color:#4a2a22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.polaroid .pin{position:absolute;top:-16px;left:50%;width:14px;height:34px;transform:translateX(-50%);background:linear-gradient(90deg,#b88a4a,#e0b977,#b88a4a);border-radius:3px;box-shadow:0 3px 5px rgba(0,0,0,.4)}
+.polaroid .num{position:absolute;top:18px;right:18px;font-size:.72rem;font-weight:600;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff}
+.lightbox{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.lightbox.open{opacity:1;visibility:visible;transition:opacity .35s}
+.lightbox__bg{position:absolute;inset:0;background:rgba(3,12,8,.86);backdrop-filter:blur(10px)}
+.lightbox__card{position:relative;width:min(1000px,100%);margin:0;background:#fbf7ef;padding:14px 14px 18px;border-radius:8px;box-shadow:0 40px 100px rgba(0,0,0,.8);transform:scale(.94) rotate(-1deg);transition:transform .45s var(--ease)}
+.lightbox.open .lightbox__card{transform:none}
+.lightbox__img{width:100%;max-height:72vh;object-fit:contain;border-radius:3px;background:#111;transition:opacity .25s}
+.lightbox__cap{margin:12px 6px 0;font-family:var(--f-script);font-size:clamp(1.4rem,3vw,1.9rem);color:#4a2a22;text-align:center}
+.lightbox__count{position:absolute;top:24px;left:24px;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff}
+.lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(10px);z-index:2}
+.lb-btn:hover{background:rgba(255,255,255,.22)}
+.lb-close{top:16px;right:16px}.lb-prev{left:16px;top:50%;margin-top:-24px}.lb-next{right:16px;top:50%;margin-top:-24px}
+@media (max-width:700px){.lb-prev,.lb-next{top:auto;bottom:16px;margin:0}.lb-prev{left:calc(50% - 60px)}.lb-next{right:calc(50% - 60px)}}
+
+/* ============ GIFT ============ */
+.gift-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media (max-width:900px){.gift-layout{grid-template-columns:1fr}}
+.gift-card{padding:clamp(26px,4vw,40px);text-align:center;overflow:hidden;position:relative}
+.gift-stage{position:relative;height:280px;display:grid;place-items:center;margin:12px 0 4px}
+.rays{position:absolute;width:520px;height:520px;left:50%;top:50%;margin:-260px 0 0 -260px;border-radius:50%;opacity:0;transform:scale(.3);background:repeating-conic-gradient(from 0deg,rgba(243,220,160,.35) 0 8deg,transparent 8deg 22deg);mask:radial-gradient(circle,#000 10%,transparent 65%);-webkit-mask:radial-gradient(circle,#000 10%,transparent 65%);transition:opacity .8s,transform 1.2s var(--ease)}
+.gift-stage.opened .rays{opacity:1;transform:scale(1);animation:spin 18s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.gift{position:relative;width:190px;height:190px;transition:transform .4s var(--ease)}
+.gift:hover:not(:disabled){transform:translateY(-6px) rotate(-2deg)}
+.gift:disabled{cursor:default}
+.gift__box{position:absolute;left:10px;right:10px;bottom:0;height:130px;border-radius:8px;background:linear-gradient(90deg,#8c1222,#b41d31 45%,#8c1222);box-shadow:inset 0 -14px 24px rgba(0,0,0,.25),0 24px 40px -10px rgba(0,0,0,.6)}
+.gift__box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);background:linear-gradient(90deg,#c79a43,#f3dca0,#c79a43)}
+.gift__box::after{content:"";position:absolute;inset:0;border-radius:8px;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.14) 2px,transparent 3px) 0 0/22px 22px}
+.gift__lidwrap{position:absolute;inset:0;z-index:2;transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .9s .2s}
+.gift__lid{position:absolute;left:0;right:0;top:34px;height:42px;border-radius:8px;background:linear-gradient(90deg,#9b1527,#c62238 45%,#9b1527);box-shadow:0 8px 16px rgba(0,0,0,.35)}
+.gift__lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:28px;transform:translateX(-50%);background:linear-gradient(90deg,#c79a43,#f3dca0,#c79a43)}
+.gift__bow{position:absolute;left:50%;top:-2px;transform:translateX(-50%);width:92px;height:44px}
+.gift__bow i{position:absolute;bottom:0;width:46px;height:40px;border:9px solid #e8c97f;border-radius:50% 50% 10px 50%}
+.gift__bow i:first-child{left:0;transform:rotate(-20deg)}
+.gift__bow i:last-child{right:0;transform:scaleX(-1) rotate(-20deg)}
+.gift__bow b{position:absolute;left:50%;bottom:-2px;width:20px;height:20px;transform:translateX(-50%);background:#f3dca0;border-radius:6px}
+.gift.shake{animation:shake .45s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg) translateY(-3px)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg) translateY(-2px)}80%{transform:rotate(3deg)}}
+.gift.open{animation:none}
+.gift.open .gift__lidwrap{transform:translate(70px,-160px) rotate(38deg);opacity:0}
+.gift__heart{position:absolute;left:50%;bottom:60px;transform:translate(-50%,0) scale(0);font-size:4.2rem;z-index:1;transition:transform 1s cubic-bezier(.3,1.6,.5,1) .35s;filter:drop-shadow(0 0 20px rgba(255,90,110,.8))}
+.gift.open .gift__heart{transform:translate(-50%,-90px) scale(1)}
+.gift-tap{display:block;margin-top:8px;font-size:.88rem;color:var(--cream-mute)}
+.count{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5}
+.count span{font-family:var(--f-head);font-size:7rem;font-weight:700;color:var(--gold-2);text-shadow:0 0 40px rgba(215,181,109,.8);animation:countPop .65s var(--ease) forwards}
+@keyframes countPop{from{transform:scale(2.2);opacity:0}40%{opacity:1}to{transform:scale(.9);opacity:0}}
+.reveal{display:none;text-align:center;margin-top:8px}
+.reveal.show{display:block}
+.reveal > *{opacity:0;transform:translateY(14px);animation:revIn .9s var(--ease) forwards;animation-delay:calc(.2s + var(--i,0)*.25s)}
+@keyframes revIn{to{opacity:1;transform:none}}
+.reveal h3{font-family:var(--f-thai);font-weight:600;font-size:clamp(1.3rem,2.8vw,1.7rem);margin:0 0 12px;line-height:1.4}
+.reveal h3 .accent{font-family:var(--f-head)}
+.reveal p{font-family:var(--f-thai);color:var(--cream-soft);line-height:1.95;font-size:1.02rem;max-width:58ch;margin:0 auto 12px}
+.reveal .hl{color:var(--gold-2);font-weight:600}
+.wish-card{padding:clamp(26px,4vw,40px);position:relative;overflow:hidden;min-height:100%}
+.wish-card h3{font-family:var(--f-head);font-size:1.6rem;margin:12px 0 6px}
+.wish-card p{color:var(--cream-soft);line-height:1.65;margin:0 0 16px;font-size:.95rem}
+.wish-card textarea{width:100%;min-height:120px;resize:vertical;border-radius:18px;border:1px solid var(--line);background:rgba(6,23,15,.45);padding:14px 16px;font-family:var(--f-hand);font-size:1.05rem;line-height:1.7;color:var(--cream);outline:none;transition:border-color .2s}
+.wish-card textarea:focus{border-color:rgba(215,181,109,.6)}
+.wish-sky{position:relative;height:150px;margin-top:16px;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(215,181,109,.15),transparent 60%),linear-gradient(#071d13,#0c2a1c)}
+.wish-sky .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle var(--d) ease-in-out infinite}
+.lantern{position:absolute;left:50%;bottom:10px;width:44px;height:56px;transform:translateX(-50%);border-radius:14px 14px 18px 18px;background:radial-gradient(ellipse at 50% 70%,#ffe7a8,#ff9f43 55%,#c4501d);box-shadow:0 0 30px 8px rgba(255,170,80,.55);animation:lanternUp 6s ease-in forwards}
+.lantern::after{content:"";position:absolute;bottom:-6px;left:50%;width:18px;height:6px;transform:translateX(-50%);background:#7a3a12;border-radius:2px}
+@keyframes lanternUp{0%{transform:translate(-50%,0) scale(1)}100%{transform:translate(calc(-50% + var(--dx)),-260px) scale(.35);opacity:.2}}
+.wish-done{display:none;margin-top:14px;font-family:var(--f-hand);color:var(--gold-2);line-height:1.7;text-align:center}
+.wish-done.show{display:block;animation:paperIn .8s var(--ease)}
+.wish-list{margin-top:10px;font-size:.84rem;color:var(--cream-mute);text-align:center}
+
+/* ============ FINAL CARD ============ */
+.final{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start}
+@media (max-width:900px){.final{grid-template-columns:1fr}}
+.xcard{position:relative;border-radius:24px;padding:clamp(26px,4.5vw,50px);background:radial-gradient(circle at 100% 0,rgba(215,181,109,.22),transparent 40%),radial-gradient(circle at 0 100%,rgba(163,22,42,.35),transparent 45%),linear-gradient(160deg,#0f3b24,#0a2617);border:1px solid rgba(215,181,109,.4);box-shadow:0 40px 90px -25px rgba(0,0,0,.85),inset 0 0 0 8px rgba(6,23,15,.5),inset 0 0 0 9px rgba(215,181,109,.25)}
+.xcard__holly{position:absolute;top:18px;left:22px;font-size:1.6rem;transform:rotate(-15deg)}
+.stamp{position:absolute;top:22px;right:22px;width:86px;height:104px;background:#fbf7ef;padding:6px;transform:rotate(6deg);box-shadow:0 8px 18px rgba(0,0,0,.4);outline:5px dotted #fbf7ef;outline-offset:-1px}
+.stamp__in{height:100%;border:1px solid rgba(122,12,22,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(#fff4dc,#f6e2b5);color:#7a0c16;text-align:center}
+.stamp__in b{font-size:1.9rem;line-height:1}
+.stamp__in small{font-size:.58rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.xcard .badge{margin-top:24px}
+.xcard h1{font-family:var(--f-thai);font-weight:600;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.35;margin:16px 0 8px;padding-right:90px}
+.xcard h1 .accent{font-family:var(--f-head)}
+.xcard .lead{font-family:var(--f-thai);color:var(--gold-2);margin:0 0 22px;font-size:1rem}
+.xcard__msg p{font-family:var(--f-thai);color:var(--cream-soft);line-height:1.95;margin:0 0 14px;font-size:1.03rem}
+.xcard__msg .hl{color:var(--cream);background:linear-gradient(transparent 60%,rgba(215,181,109,.32) 60%)}
+.xcard__sig{font-family:var(--f-script);font-size:1.8rem;color:var(--gold-2)}
+.xcard__foot{margin-top:24px;padding-top:16px;border-top:1px dashed rgba(215,181,109,.35);display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--cream-mute);flex-wrap:wrap}
+.panel{padding:28px}
+.panel h2{font-family:var(--f-head);font-size:1.5rem;margin:0 0 8px}
+.panel p{color:var(--cream-soft);font-size:.93rem;line-height:1.6;margin:0 0 18px}
+.panel .btns{display:grid;gap:10px}
+.panel .btn{width:100%}
+.memory-note{margin-top:20px;padding:16px;border-radius:16px;background:rgba(215,181,109,.08);border:1px dashed rgba(215,181,109,.35);font-size:.86rem;color:var(--cream-soft);line-height:1.6}
+.memory-note a{color:var(--gold-2);font-weight:600}
+.timeline{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:.8rem;color:var(--cream-mute)}
+.timeline span{padding:6px 10px;border-radius:99px;border:1px solid var(--line)}
+.timeline i{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),var(--wine-2))}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--dots-h) + 30px);z-index:90;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:16px;background:rgba(6,23,15,.88);border:1px solid rgba(215,181,109,.4);backdrop-filter:blur(14px);font-weight:600;font-size:.92rem;transition:.35s var(--ease);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body data-scene="gate">
+
+<div class="bg" aria-hidden="true"><div class="bg__photo"></div><div class="bg__shade"></div><div class="bg__glow bg__glow--a"></div><div class="bg__glow bg__glow--b"></div></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+
+<header class="nav">
+  <button class="brand" data-go="home" aria-label="Home"><span class="brand__logo">🎄</span><b>MerryLove</b></button>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="th" aria-pressed="false">ไทย</button></div>
+    <button class="tool" id="snowToggle" aria-pressed="true" title="Snow"><span class="tool__dot"></span><span class="tool__label" data-i="snow">Snow</span>❄️</button>
+    <button class="tool" id="musicToggle" aria-pressed="false" title="Music"><span class="tool__dot music"></span><span class="eq"><i></i><i></i><i></i></span><span class="tool__label" data-i="music">Music</span>🎶</button>
+  </div>
+</header>
+
+<!-- ========== GATE ========== -->
+<section class="scene is-active" id="gate" aria-label="Welcome">
+  <div class="gate">
+    <div class="globe-wrap" id="globeWrap">
+      <div class="globe" id="globe" role="button" tabindex="0" aria-label="Shake the snow globe">
+        <div class="globe__floor"></div>
+        <div class="globe__scene"><small>🎁</small>🎄<small>⛄</small></div>
+        <canvas id="globeSnow"></canvas>
+      </div>
+      <div class="globe__base">for you ♡</div>
+    </div>
+    <h1 class="gate__title" data-i="gateTitle">Someone made you <span class="accent">something</span> 🎁</h1>
+    <p class="gate__hint" data-i="gateHint">Shake the snow globe (drag it around) — or just tap the button</p>
+    <div class="shakebar" aria-hidden="true"><i id="shakeFill"></i></div>
+    <button class="btn btn--primary pulse" id="enterBtn"><span data-i="open">Open it</span> <span class="arr">→</span></button>
+    <p class="gate__hint" data-i="headphones">Best with sound on 🎧</p>
+  </div>
+</section>
+
+<!-- ========== HOME ========== -->
+<section class="scene" id="home" aria-label="Merry Christmas">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="badge" data-in style="--i:0" data-i="homeBadge">Our 2nd Christmas ✨</span>
+        <h1 class="h1" data-in style="--i:1" data-i="homeTitle">Merry Christmas,<br /><span class="accent">My Love</span> 🎄</h1>
+        <p class="sub" data-in style="--i:2" data-i="homeSub"></p>
+        <div class="row" data-in style="--i:3">
+          <button class="btn btn--primary" data-go="days"><span data-i="start">Start the journey</span> <span class="arr">→</span></button>
+          <button class="btn btn--ghost" data-go="letter" data-i="readLetter">Read my letter 💌</button>
+        </div>
+        <div class="stats" data-in style="--i:4">
+          <div class="stat glass"><b>2</b><span data-i="statXmas">Christmases with you</span></div>
+          <div class="stat glass"><b id="chapterDays">–</b><span data-i="statDays">days of our new chapter</span></div>
+          <div class="stat glass"><b id="xmasCount">–</b><span id="xmasLabel" data-i="statLeft">days to Christmas</span></div>
+        </div>
+        <p class="clock" data-in style="--i:5">🇮🇩 <b id="clockID">--:--</b> · 🇹🇭 <b id="clockTH">--:--</b> — <span data-i="sameTime">same time, different place, same sky</span></p>
+      </div>
+      <figure class="frame" data-in style="--i:2">
+        <span class="frame__tape"></span><span class="frame__bow">🎀</span>
+        <img src="images/christmas-room.jpg" alt="Us by the Christmas tree and fireplace" />
+        <figcaption data-i="frameCap">our little Christmas corner</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 12 DAYS ========== -->
+<section class="scene" id="days" aria-label="12 Days of Christmas">
+  <div class="wrap">
+    <div class="head">
+      <span class="badge" data-in style="--i:0" data-i="daysBadge">New this year 🆕</span>
+      <h2 class="h2" data-in style="--i:1" data-i="daysTitle">12 Days of <span class="accent">Christmas</span></h2>
+      <p class="sub" data-in style="--i:2" data-i="daysSub"></p>
+    </div>
+    <div class="advent" id="advent" data-in style="--i:3"></div>
+    <div class="advent-progress" data-in style="--i:4"><div class="bar"><i id="adventBar"></i></div><span id="adventCount">0 / 12</span></div>
+    <div class="row center next-row" data-in style="--i:5">
+      <button class="btn btn--primary" data-go="letter"><span data-i="toLetter">Now, my letter</span> <span class="arr">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LETTER ========== -->
+<section class="scene" id="letter" aria-label="Letters">
+  <div class="wrap">
+    <div class="head">
+      <span class="badge" data-in style="--i:0" data-i="letterBadge">A letter from me 💌</span>
+      <h2 class="h2" data-in style="--i:1" data-i="letterTitle">For <span class="accent">My Love</span> 🎄</h2>
+      <p class="sub" data-in style="--i:2" data-i="letterSub">Read slowly… and smile for me.</p>
+    </div>
+    <div class="letter-col" data-in style="--i:3">
+      <div style="text-align:center"><div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="new" data-i="tabNew">💌 Christmas 2026</button>
+        <button role="tab" aria-selected="false" data-tab="old" data-i="tabOld">📜 Our first (2025)</button>
+      </div></div>
+
+      <!-- 2026 letter -->
+      <div data-pane="new">
+        <div class="envelope-wrap">
+          <div class="envelope" id="envNew" role="button" tabindex="0" aria-label="Open the letter">
+            <div class="env__back"></div><div class="env__peek">for you ♡</div><div class="env__front"></div><div class="env__flap"></div><div class="env__seal">❤️</div>
+            <div class="env__label" data-i="tapSeal">Tap the seal to open 💌</div>
+          </div>
+        </div>
+        <article class="paper" id="paperNew" aria-label="Christmas letter 2026">
+          <span class="paper__corner">🎄</span>
+          <h3 class="paper__title">Merry Christmas</h3>
+          <p class="paper__sub">25 · 12 · 2026</p>
+          <div id="letterBody"></div>
+          <div class="paper__stamp">XMAS<br>2026</div>
+        </article>
+      </div>
+
+      <!-- 2025 letter (original, kept exactly) -->
+      <div data-pane="old" hidden>
+        <div class="envelope-wrap">
+          <div class="envelope old" id="envOld" role="button" tabindex="0" aria-label="Open last year's letter">
+            <div class="env__back"></div><div class="env__peek">2025 ♡</div><div class="env__front"></div><div class="env__flap"></div><div class="env__seal">⭐</div>
+            <div class="env__label" data-i="tapOld">Our very first Christmas letter 📜</div>
+          </div>
+        </div>
+        <article class="paper old" id="paperOld" aria-label="Christmas letter 2025">
+          <span class="paper__corner">🎁</span>
+          <h3 class="paper__title">Merry Christmas</h3>
+          <p class="paper__sub">25 · 12 · 2025</p>
+          <p class="ln">ถึง my babyy nune,</p>
+          <p class="ln">สุขสันต์วันคริสต์มาส หากฉันสามารถห่อของขวัญสักชิ้นให้คุณได้ สิ่งนั้นจะเป็น <span class="hl">ความสงบสุข</span> ในใจคุณ <span class="hl">ความอบอุ่น</span> ในหัวใจ และคำเตือนที่แสนอ่อนโยนว่า… คุณเป็นคนที่ <span class="hl">ได้รับความรักอย่างสุดซึ้ง</span></p>
+          <p class="ln">ขอบคุณที่เป็นคนที่ทำให้วันธรรมดาๆ รู้สึกอ่อนโยนขึ้น และขอบคุณที่เปลี่ยนช่วงเวลาเล็กๆ ให้กลายเป็นความทรงจำที่ฉันอยากเก็บรักษาไว้ตลอดไป</p>
+          <p class="ln">ฉันรักที่ชีวิตมีคุณอยู่ด้วย - ไม่ได้หวือหวา แต่สวยงามเหลือเกิน วิธีที่คุณใส่ใจ วิธีที่คุณพยายาม และวิธีที่คุณยังคงอยู่เคียงข้างกัน</p>
+          <p class="ln">คริสต์มาสปีนี้ พรของฉันนั้นเรียบง่าย: ขอให้คุณรู้สึกปลอดภัย มีคนสนับสนุน และภูมิใจในตัวเอง และเมื่อใดก็ตามที่ชีวิตรู้สึกหนักอึ้ง ฉันหวังว่าคุณจะจำไว้ว่า - <span class="hl">คุณไม่ต้องแบกมันไว้เพียงลำพัง</span></p>
+          <p class="ln">ฉันรู้สึกขอบคุณที่มีคุณ ฉันภูมิใจในตัวคุณ และฉันเลือกคุณ - ทั้งในวันนี้ พรุ่งนี้ และทุกๆ วันที่อยู่ระหว่างนั้น</p>
+          <p class="ln">ด้วยรักทั้งหมดที่มี,<br /><span class="sign">— Your Babyy, William Luvianus</span></p>
+          <div class="paper__stamp">XMAS<br>2025</div>
+        </article>
+      </div>
+
+      <div class="row center letter-next" id="letterNext">
+        <button class="btn btn--primary" data-go="tree"><span data-i="toTree">Let's decorate our tree</span> <span class="arr">→</span></button>
+      </div>
+      <p class="tip" data-i="letterTip">Tip: turn on music for extra cozy vibes 🎶</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TREE ========== -->
+<section class="scene" id="tree" aria-label="Decorate our tree">
+  <div class="wrap">
+    <div class="head">
+      <span class="badge" data-in style="--i:0" data-i="treeBadge">New this year 🆕</span>
+      <h2 class="h2" data-in style="--i:1" data-i="treeTitle">Decorate <span class="accent">our tree</span></h2>
+      <p class="sub" data-in style="--i:2" data-i="treeSub"></p>
+    </div>
+    <div class="tree-layout">
+      <div class="tree-stage" id="treeStage" data-in style="--i:3">
+        <svg viewBox="0 0 400 488" aria-hidden="true">
+          <defs>
+            <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#0d4a2a"/><stop offset=".5" stop-color="#1b7444"/><stop offset="1" stop-color="#0b3f24"/></linearGradient>
+          </defs>
+          <rect x="178" y="420" width="44" height="52" rx="6" fill="#5a3a22"/>
+          <path d="M200 40 L300 175 L260 175 L340 290 L290 290 L380 420 L20 420 L110 290 L60 290 L140 175 L100 175 Z" fill="url(#tg)"/>
+          <path d="M120 200 Q200 240 285 195 M95 315 Q200 360 310 310" stroke="#f3dca0" stroke-width="3" fill="none" stroke-dasharray="2 10" stroke-linecap="round" opacity=".8"/>
+          <rect x="140" y="466" width="120" height="16" rx="8" fill="#7a0c16"/>
+        </svg>
+        <div class="tree-star">⭐</div>
+        <div id="slots"></div>
+      </div>
+      <aside class="glass tree-panel" data-in style="--i:4">
+        <h3 data-i="trayTitle">Your ornaments</h3>
+        <p data-i="trayText">Tap an ornament to hang it. Each one is something I love about us.</p>
+        <div class="tray" id="tray"></div>
+        <div class="words" id="words"></div>
+        <div class="tree-done" id="treeDone" data-i="treeDone"></div>
+      </aside>
+    </div>
+    <div class="row center next-row" data-in style="--i:5">
+      <button class="btn btn--primary" data-go="memories"><span data-i="toMem">Our memories</span> <span class="arr">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MEMORIES ========== -->
+<section class="scene" id="memories" aria-label="Our memories">
+  <div class="wrap">
+    <div class="head">
+      <span class="badge" data-in style="--i:0" data-i="memBadge">Our little memories 📸</span>
+      <h2 class="h2" data-in style="--i:1" data-i="memTitle">Moments I <span class="accent">keep</span></h2>
+      <p class="sub" data-in style="--i:2" data-i="memSub">Tap a photo to see it bigger.</p>
+    </div>
+    <div class="polaroids" id="polaroids" data-in style="--i:3"></div>
+    <div class="row center next-row" data-in style="--i:4">
+      <button class="btn btn--primary" data-go="gift"><span data-i="toGift">One last thing 🎁</span> <span class="arr">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GIFT + WISH ========== -->
+<section class="scene" id="gift" aria-label="A small surprise">
+  <div class="wrap">
+    <div class="gift-layout">
+      <div class="glass gift-card" data-in style="--i:0">
+        <span class="badge" data-i="giftBadge">One last thing 🎁</span>
+        <h2 class="h2" data-i="giftTitle">A Surprise for <span class="accent">My Love</span></h2>
+        <p class="sub" style="margin:0 auto" data-i="giftSub">Tap the gift box gently. I mean it. 🙂</p>
+        <div class="gift-stage" id="giftStage">
+          <div class="rays"></div>
+          <button class="gift" id="giftBtn" aria-label="Open the gift">
+            <span class="gift__heart">💝</span><span class="gift__box"></span>
+            <span class="gift__lidwrap"><span class="gift__lid"></span><span class="gift__bow"><i></i><i></i><b></b></span></span>
+          </button>
+          <div class="count" id="count" aria-live="polite"></div>
+        </div>
+        <span class="gift-tap" id="giftTap" data-i="tapOpen">Tap to open</span>
+        <div class="reveal" id="reveal">
+          <h3 style="--i:0">สุขสันต์วันคริสต์มาส <span class="accent">Panutsaya Kumpru</span> ❤️</h3>
+          <p style="--i:1">เซอร์ไพรส์ของฉันน่ะเรียบง่ายมาก: <span class="hl">ฉันเลือกคุณ</span> ฉันภูมิใจในตัวคุณ ฉันรู้สึกขอบคุณที่มีคุณ และฉันอยากจะสร้างวันเวลาเล็กๆ ที่สวยงามร่วมกับคุณต่อไป</p>
+          <p style="--i:2">ถ้าเมื่อไหร่ที่คุณรู้สึกเหนื่อย ขอให้จำสิ่งนี้ไว้ - <span class="hl">คุณจะมีพื้นที่ที่ปลอดภัยอยู่กับฉันเสมอ</span></p>
+          <div class="row center" style="--i:3"><button class="btn btn--ghost" id="replayGift" data-i="replay">Replay</button></div>
+        </div>
+      </div>
+
+      <div class="glass wish-card" data-in style="--i:2">
+        <span class="badge" data-i="wishBadge">New this year 🆕</span>
+        <h3 data-i="wishTitle">Make a Christmas wish 🏮</h3>
+        <p data-i="wishText">Write one wish for the new year. Then let it float up to the sky.</p>
+        <textarea id="wishInput" maxlength="300" aria-label="Your wish"></textarea>
+        <div class="row" style="margin-top:12px"><button class="btn btn--gold" id="wishBtn" data-i="wishBtn">Send it to the sky 🏮</button></div>
+        <div class="wish-sky" id="wishSky" aria-hidden="true"></div>
+        <div class="wish-done" id="wishDone" data-i="wishDone"></div>
+        <div class="wish-list" id="wishList"></div>
+      </div>
+    </div>
+    <div class="row center next-row" data-in style="--i:4">
+      <button class="btn btn--gold" data-go="card"><span data-i="toCard">Your Christmas card</span> <span class="arr">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FINAL CARD ========== -->
+<section class="scene" id="card" aria-label="Final card">
+  <div class="wrap">
+    <div class="final">
+      <article class="xcard" data-in style="--i:0">
+        <span class="xcard__holly">🌿</span>
+        <div class="stamp" aria-hidden="true"><div class="stamp__in"><b>⭐</b><small>Christmas</small><small>2026</small></div></div>
+        <span class="badge">Final Card 🎄</span>
+        <h1>สุขสันต์วันคริสต์มาส <span class="accent">my baby panutsaya kumpru</span> ❤️</h1>
+        <p class="lead">และนี่คือคำเตือนที่แสนอ่อนโยน... พิเศษสำหรับคุณคนเดียว</p>
+        <div class="xcard__msg">
+          <p>ที่รักของฉัน</p>
+          <p>ขอบคุณที่เป็นคนโปรดของฉันนะ ฉันรู้สึกขอบคุณที่มีคุณ ขอบคุณในความจริงใจของคุณ ความพยายามของคุณ และวิธีที่คุณสู้ไม่ถอยเสมอมา</p>
+          <p>คริสต์มาสปีนี้ ฉันขอให้คุณมีวันที่สงบสุข มีค่ำคืนที่อบอุ่น และมีหัวใจที่รู้สึกปลอดภัย ไม่ว่าจะเกิดอะไรขึ้นก็ตาม ฉันอยากให้คุณจำไว้ว่า <span class="hl">ฉันจะรักคุณเสมอ จะอยู่เคียงข้างคุณเสมอ จะรอคอยคุณเสมอ และคุณจะมีฉันอยู่ด้วยตลอดไป... อย่าคิดว่าคุณอยู่ตัวคนเดียวเลยนะ</span></p>
+          <p>ด้วยรักทั้งหมดที่มี,<br /><span class="xcard__sig">— your baby, william luvianus</span></p>
+        </div>
+        <div class="xcard__foot"><span>⭐ Made with love • 2026</span><span>🇮🇩 🤍 🇹🇭</span></div>
+      </article>
+      <aside class="glass panel" data-in style="--i:2">
+        <h2 data-i="panelTitle">What would you like to do?</h2>
+        <p data-i="panelText">You can replay the whole journey, or download this card to keep.</p>
+        <div class="btns">
+          <button class="btn btn--gold" id="downloadCard" data-i="download">Download card (PNG) ⬇</button>
+          <button class="btn btn--ghost" id="replayAll" data-i="replayAll">Replay the journey ↺</button>
+        </div>
+        <div class="timeline"><span>🎄 2025</span><i></i><span>🎄 2026</span><i></i><span>✨ …</span></div>
+        <div class="memory-note" data-i="memoryNote"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<nav class="dots" aria-label="Journey">
+  <button class="dot" data-go="home"><b>🏠</b><span data-i="nHome">Home</span></button>
+  <button class="dot" data-go="days"><b>🚪</b><span data-i="nDays">12 Days</span></button>
+  <button class="dot" data-go="letter"><b>💌</b><span data-i="nLetter">Letter</span></button>
+  <button class="dot" data-go="tree"><b>🎄</b><span data-i="nTree">Tree</span></button>
+  <button class="dot" data-go="memories"><b>📸</b><span data-i="nMem">Memories</span></button>
+  <button class="dot" data-go="gift"><b>🎁</b><span data-i="nGift">Gift</span></button>
+  <button class="dot" data-go="card"><b>⭐</b><span data-i="nCard">Card</span></button>
+</nav>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Memory preview">
+  <div class="lightbox__bg" data-close></div>
+  <button class="lb-btn lb-close" data-close aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">←</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">→</button>
+  <figure class="lightbox__card"><span class="lightbox__count" id="lbCount"></span><img class="lightbox__img" id="lbImg" alt="" /><figcaption class="lightbox__cap" id="lbCap"></figcaption></figure>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<audio id="bgm" preload="none" loop src="music/christmas.mp3"></audio>
+
+<script>
+/* =====================================================================
+   ✏️  EDIT YOUR WORDS HERE
+   Everything she reads that is new this year lives in this block.
+   ===================================================================== */
+const LETTER_2026 = {
+  en: [
+    "Hi my baby nune, teerak khong due 🤍",
+    "Merry Christmas! This is our second Christmas, and the second time I'm making you a little website. Last year was my very first one. I didn't know much, I just knew I wanted to make you smile. This year I still want the same thing, only more.",
+    "2026 wasn't always easy for us. There were days that felt cold, and days when I wasn't the person you deserved. But you stayed, you gave us <span class='hl'>a new chapter</span>, and you let me try again. I'm grateful for that, more than I know how to say.",
+    "This Christmas I don't want to promise big things. I want to promise small ones I can really keep: to say good morning and good night, to listen when you're tired, to be patient with you, to keep learning Thai so I can understand your heart better, and to keep saving for the day I can finally see you in Thailand.",
+    "The distance is still here, but so am I. Wherever you are when you read this, I hope you feel warm, safe and loved, <span class='hl'>because you are</span>.",
+    "Thank you for being my favorite person — last Christmas, this Christmas, and every Christmas after this.",
+    "With all my love,<br><span class='sign'>— your baby, William 🤍</span>"
+  ],
+  th: [
+    "ถึง my baby nune, teerak khong due 🤍",
+    "สุขสันต์วันคริสต์มาสนะ! นี่คือคริสต์มาสที่สองของเรา และเป็นครั้งที่สองที่เราทำเว็บไซต์เล็กๆ ให้เธอ ปีที่แล้วคือเว็บแรกของเรา ตอนนั้นเรายังไม่รู้อะไรมาก รู้แค่ว่าอยากทำให้เธอยิ้ม ปีนี้เราก็ยังอยากทำแบบเดิม แค่มากขึ้นกว่าเดิม",
+    "ปี 2026 ไม่ได้ง่ายสำหรับเราเสมอไป มีบางวันที่รู้สึกหนาวเย็น และมีบางวันที่เราไม่ได้เป็นคนที่เธอสมควรได้รับ แต่เธอก็ยังอยู่ เธอให้ <span class='hl'>บทใหม่</span> กับเรา และให้โอกาสเราได้พยายามอีกครั้ง เราขอบคุณเธอมาก มากกว่าที่เราจะพูดออกมาได้",
+    "คริสต์มาสนี้ เราไม่อยากสัญญาเรื่องใหญ่โต แต่อยากสัญญาเรื่องเล็กๆ ที่เราทำได้จริง: จะบอกอรุณสวัสดิ์และราตรีสวัสดิ์ทุกวัน จะรับฟังตอนที่เธอเหนื่อย จะใจเย็นกับเธอ จะเรียนภาษาไทยต่อไปเพื่อเข้าใจหัวใจของเธอมากขึ้น และจะเก็บเงินต่อไปเพื่อวันที่จะได้ไปหาเธอที่ไทยสักที",
+    "ระยะทางยังอยู่ตรงนี้ แต่เราก็ยังอยู่ตรงนี้เหมือนกัน ไม่ว่าตอนที่เธออ่านจดหมายนี้เธอจะอยู่ที่ไหน หวังว่าเธอจะรู้สึกอบอุ่น ปลอดภัย และเป็นที่รัก <span class='hl'>เพราะเธอเป็นแบบนั้นจริงๆ</span>",
+    "ขอบคุณที่เป็นคนโปรดของเรา ทั้งคริสต์มาสที่แล้ว คริสต์มาสนี้ และทุกคริสต์มาสหลังจากนี้",
+    "ด้วยรักทั้งหมดที่มี,<br><span class='sign'>— your baby, William 🤍</span>"
+  ]
+};
+
+const TWELVE_DAYS = [
+  ["🌅", "Your good morning is my favorite notification.", "คำว่าอรุณสวัสดิ์จากเธอ คือการแจ้งเตือนที่เราชอบที่สุด"],
+  ["😂", "You laugh at my Thai accent — I'd mispronounce everything forever just to hear it.", "เธอขำสำเนียงไทยของเรา เราพร้อมพูดผิดไปตลอดเลย แค่อยากได้ยินเสียงหัวเราะนั้น"],
+  ["🫶", "You care about everyone, even when you're tired. Let me care for you too.", "เธอใส่ใจทุกคน แม้ตอนที่เธอเหนื่อย ให้เราดูแลเธอบ้างนะ"],
+  ["📞", "Falling asleep on video call with you is my favorite kind of night.", "การเผลอหลับตอนวิดีโอคอลกับเธอ คือคืนที่เราชอบที่สุด"],
+  ["🧭", "Indonesia to Thailand is far. My heart never checks the map.", "อินโดนีเซียถึงไทยไกลก็จริง แต่หัวใจเราไม่เคยดูแผนที่เลย"],
+  ["🌱", "Thank you for our new chapter. I will never take it for granted.", "ขอบคุณสำหรับบทใหม่ของเรา เราจะไม่มองข้ามมันเลย"],
+  ["🍜", "One day: street food with you in Thailand. You order, I pay.", "สักวันจะไปกินสตรีทฟู้ดกับเธอที่ไทย เธอสั่ง เราจ่ายเอง"],
+  ["🧸", "When you're sad, you don't have to be strong with me.", "เวลาเธอเศร้า ไม่ต้องเข้มแข็งต่อหน้าเราก็ได้นะ"],
+  ["🎁", "Last Christmas I made you a website. This Christmas I'm still here, still choosing you.", "คริสต์มาสที่แล้วเราทำเว็บให้เธอ คริสต์มาสนี้เรายังอยู่ และยังเลือกเธอ"],
+  ["💪", "I promise to keep becoming better — not just say it, but show it.", "เราสัญญาว่าจะเป็นคนที่ดีขึ้น ไม่ใช่แค่พูด แต่จะทำให้เห็น"],
+  ["✈️", "I'm saving for the day I finally get to hug you for real.", "เรากำลังเก็บเงิน เพื่อวันที่จะได้กอดเธอจริงๆ สักที"],
+  ["❤️", "I love you, teerak nune khong due — in every universe, every Christmas.", "รักเธอนะ teerak nune khong due ในทุกจักรวาล และทุกคริสต์มาส"]
+];
+
+const ORNAMENTS = [
+  ["#ff4d5e", "your smile", "รอยยิ้มของเธอ"],
+  ["#f3dca0", "our late-night calls", "การโทรดึกๆ ของเรา"],
+  ["#4ade80", "your voice", "เสียงของเธอ"],
+  ["#8ab4ff", "your patience", "ความอดทนของเธอ"],
+  ["#ff9fd0", "second chances", "โอกาสครั้งที่สอง"],
+  ["#ffb347", "Thai lessons", "บทเรียนภาษาไทย"],
+  ["#c084fc", "our future", "อนาคตของเรา"],
+  ["#ffffff", "you. just you.", "เธอ แค่เธอ"]
+];
+
+const MEMORIES = [
+  { src: "images/1.jpg", cap: "A moment I’ll always remember 🤍" },
+  { src: "images/2.jpg", cap: "One of my favorite days with you ✨" },
+  { src: "images/3.jpg", cap: "Just us, just happy 💛" },
+  { src: "images/4.jpg", cap: "I’m grateful for moments like this 🌷" },
+  { src: "images/5.jpg", cap: "A simple memory, but very special ❤️" },
+  { src: "images/6.jpg", cap: "And many more memories to come 🎄" }
+];
+
+const T = {
+  en: {
+    snow: "Snow", music: "Music", open: "Open it",
+    gateTitle: "Someone made you <span class='accent'>something</span> 🎁",
+    gateHint: "Shake the snow globe (drag it around) — or just tap the button",
+    headphones: "Best with sound on 🎧",
+    homeBadge: "Our 2nd Christmas ✨",
+    homeTitle: "Merry Christmas,<br /><span class='accent'>My Love</span> 🎄",
+    homeSub: "Last Christmas I made you my very first website. This year I made it again — bigger, cozier, and with a little more of my heart in it. Take your time, okay?",
+    start: "Start the journey", readLetter: "Read my letter 💌",
+    statXmas: "Christmases with you", statDays: "days of our new chapter", statLeft: "days to Christmas",
+    sameTime: "same time, different place, same sky", frameCap: "our little Christmas corner",
+    daysBadge: "New this year 🆕", daysTitle: "12 Days of <span class='accent'>Christmas</span>",
+    daysSub: "Twelve little doors, twelve little things I want you to know. Open them one by one.",
+    toLetter: "Now, my letter",
+    letterBadge: "A letter from me 💌", letterTitle: "For <span class='accent'>My Love</span> 🎄", letterSub: "Read slowly… and smile for me.",
+    tabNew: "💌 Christmas 2026", tabOld: "📜 Our first (2025)", tapSeal: "Tap the seal to open 💌", tapOld: "Our very first Christmas letter 📜",
+    toTree: "Let's decorate our tree", letterTip: "Tip: turn on music for extra cozy vibes 🎶",
+    treeBadge: "New this year 🆕", treeTitle: "Decorate <span class='accent'>our tree</span>",
+    treeSub: "We can't decorate a real tree together yet. So let's do this one, and light the star together.",
+    trayTitle: "Your ornaments", trayText: "Tap an ornament to hang it. Each one is something I love about us.",
+    treeDone: "⭐ Our tree is complete.<br>Every ornament on it is something I love about us — and next year, I hope we decorate a real one, side by side.",
+    toMem: "Our memories",
+    memBadge: "Our little memories 📸", memTitle: "Moments I <span class='accent'>keep</span>", memSub: "Tap a photo to see it bigger. Use ← → to look through them.",
+    toGift: "One last thing 🎁",
+    giftBadge: "One last thing 🎁", giftTitle: "A Surprise for <span class='accent'>My Love</span>", giftSub: "Tap the gift box gently. I mean it. 🙂",
+    tapOpen: "Tap to open", opening: "Opening…", opened: "Opened! 💝", replay: "Replay",
+    wishBadge: "New this year 🆕", wishTitle: "Make a Christmas wish 🏮", wishText: "Write one wish for the new year. Then let it float up to the sky.",
+    wishBtn: "Send it to the sky 🏮", wishEmpty: "Write your wish first 🙂",
+    wishDone: "Your wish is up there with the stars now ✨<br>I hope I get to be part of it 🤍",
+    wishCount: n => `${n} wish${n > 1 ? "es" : ""} in the sky ✨`,
+    toCard: "Your Christmas card",
+    panelTitle: "What would you like to do?", panelText: "You can replay the whole journey, or download this card to keep.",
+    download: "Download card (PNG) ⬇", replayAll: "Replay the journey ↺",
+    memoryNote: "💌 Last year I made you my very first website. It's still here, exactly as it was: <a href='original-2025/pages/landing.html' target='_blank' rel='noopener'>open the 2025 version ↗</a>",
+    nHome: "Home", nDays: "12 Days", nLetter: "Letter", nTree: "Tree", nMem: "Memories", nGift: "Gift", nCard: "Card",
+    making: "Making your card… ✨", downloaded: "Downloaded! 💛",
+    xmasToday: "Christmas is today", merry: "Merry", xmasSeason: "Christmas season",
+    ornWord: w => `${w} ✨`
+  },
+  th: {
+    snow: "หิมะ", music: "เพลง", open: "เปิดเลย",
+    gateTitle: "มีคนทำ<span class='accent'>บางอย่าง</span>ให้เธอ 🎁",
+    gateHint: "เขย่าลูกแก้วหิมะ (ลากไปมา) หรือแตะปุ่มเลยก็ได้",
+    headphones: "เปิดเสียงด้วยนะ 🎧",
+    homeBadge: "คริสต์มาสที่ 2 ของเรา ✨",
+    homeTitle: "สุขสันต์วันคริสต์มาส<br /><span class='accent'>ที่รัก</span> 🎄",
+    homeSub: "คริสต์มาสที่แล้ว เราทำเว็บไซต์แรกให้เธอ ปีนี้เราทำมันขึ้นมาใหม่ ใหญ่ขึ้น อบอุ่นขึ้น และใส่หัวใจลงไปมากขึ้นอีกนิด ค่อยๆ ดูนะ",
+    start: "เริ่มเลย", readLetter: "อ่านจดหมายของเรา 💌",
+    statXmas: "คริสต์มาสกับเธอ", statDays: "วันของบทใหม่ของเรา", statLeft: "วันก่อนคริสต์มาส",
+    sameTime: "เวลาเดียวกัน ต่างที่ แต่ใต้ฟ้าเดียวกัน", frameCap: "มุมคริสต์มาสเล็กๆ ของเรา",
+    daysBadge: "ใหม่ปีนี้ 🆕", daysTitle: "12 วันแห่ง<span class='accent'>คริสต์มาส</span>",
+    daysSub: "ประตูเล็กๆ 12 บาน กับเรื่องเล็กๆ 12 เรื่องที่อยากให้เธอรู้ ค่อยๆ เปิดทีละบานนะ",
+    toLetter: "ต่อไป จดหมายของเรา",
+    letterBadge: "จดหมายจากเรา 💌", letterTitle: "ถึง<span class='accent'>ที่รัก</span> 🎄", letterSub: "อ่านช้าๆ นะ… แล้วยิ้มให้เราหน่อย",
+    tabNew: "💌 คริสต์มาส 2026", tabOld: "📜 ฉบับแรก (2025)", tapSeal: "แตะตราประทับเพื่อเปิด 💌", tapOld: "จดหมายคริสต์มาสฉบับแรกของเรา 📜",
+    toTree: "ไปแต่งต้นคริสต์มาสกัน", letterTip: "เปิดเพลงด้วยจะอบอุ่นขึ้นนะ 🎶",
+    treeBadge: "ใหม่ปีนี้ 🆕", treeTitle: "แต่ง<span class='accent'>ต้นไม้ของเรา</span>",
+    treeSub: "เรายังแต่งต้นคริสต์มาสจริงด้วยกันไม่ได้ งั้นมาแต่งต้นนี้กันก่อน แล้วจุดดาวไปด้วยกันนะ",
+    trayTitle: "ของประดับของเธอ", trayText: "แตะของประดับเพื่อแขวน แต่ละลูกคือสิ่งที่เรารักเกี่ยวกับเรา",
+    treeDone: "⭐ ต้นไม้ของเราเสร็จแล้ว<br>ทุกลูกบนต้นคือสิ่งที่เรารักเกี่ยวกับเรา และปีหน้า หวังว่าเราจะได้แต่งต้นจริงๆ ข้างๆ กันนะ",
+    toMem: "ความทรงจำของเรา",
+    memBadge: "ความทรงจำเล็กๆ ของเรา 📸", memTitle: "ช่วงเวลาที่เรา<span class='accent'>เก็บไว้</span>", memSub: "แตะรูปเพื่อดูใหญ่ขึ้น",
+    toGift: "อีกอย่างสุดท้าย 🎁",
+    giftBadge: "อีกอย่างสุดท้าย 🎁", giftTitle: "เซอร์ไพรส์สำหรับ<span class='accent'>ที่รัก</span>", giftSub: "แตะกล่องของขวัญเบาๆ นะ จริงๆ 🙂",
+    tapOpen: "แตะเพื่อเปิด", opening: "กำลังเปิด…", opened: "เปิดแล้ว! 💝", replay: "เล่นอีกครั้ง",
+    wishBadge: "ใหม่ปีนี้ 🆕", wishTitle: "ขอพรวันคริสต์มาส 🏮", wishText: "เขียนคำอธิษฐานหนึ่งข้อสำหรับปีใหม่ แล้วปล่อยให้ลอยขึ้นฟ้า",
+    wishBtn: "ปล่อยขึ้นฟ้า 🏮", wishEmpty: "เขียนคำอธิษฐานก่อนนะ 🙂",
+    wishDone: "คำอธิษฐานของเธออยู่บนฟ้ากับดวงดาวแล้ว ✨<br>หวังว่าเราจะได้เป็นส่วนหนึ่งของมันนะ 🤍",
+    wishCount: n => `มีคำอธิษฐาน ${n} ข้อบนฟ้า ✨`,
+    toCard: "การ์ดคริสต์มาสของเธอ",
+    panelTitle: "อยากทำอะไรต่อ?", panelText: "ดูทั้งหมดอีกครั้ง หรือดาวน์โหลดการ์ดนี้เก็บไว้ก็ได้นะ",
+    download: "ดาวน์โหลดการ์ด (PNG) ⬇", replayAll: "ดูอีกครั้งตั้งแต่ต้น ↺",
+    memoryNote: "💌 ปีที่แล้วเราทำเว็บไซต์แรกให้เธอ มันยังอยู่ที่นี่เหมือนเดิมทุกอย่าง: <a href='original-2025/pages/landing.html' target='_blank' rel='noopener'>เปิดเวอร์ชัน 2025 ↗</a>",
+    nHome: "หน้าแรก", nDays: "12 วัน", nLetter: "จดหมาย", nTree: "ต้นไม้", nMem: "ความทรงจำ", nGift: "ของขวัญ", nCard: "การ์ด",
+    making: "กำลังทำการ์ด… ✨", downloaded: "ดาวน์โหลดแล้ว! 💛",
+    xmasToday: "วันนี้วันคริสต์มาส", merry: "Merry", xmasSeason: "ฤดูคริสต์มาส",
+    ornWord: w => `${w} ✨`
+  }
+};
+
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ls = {
+    get(k, d) { try { const v = localStorage.getItem("xm26_" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem("xm26_" + k, JSON.stringify(v)); } catch {} }
+  };
+  let lang = ls.get("lang", (navigator.language || "").startsWith("th") ? "th" : "en");
+  const t = k => (T[lang][k] ?? T.en[k]);
+
+  /* ---------------- LANGUAGE ---------------- */
+  function applyLang() {
+    document.documentElement.lang = lang;
+    $$("[data-i]").forEach(el => { const v = t(el.dataset.i); if (typeof v === "string") el.innerHTML = v; });
+    $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    $("#letterBody").innerHTML = LETTER_2026[lang].map(p => `<p class="ln${letterShown ? " in" : ""}">${p}</p>`).join("");
+    renderAdvent(); renderWords(); renderWishCount(); updateXmas();
+    if (!giftOpened) $("#giftTap").textContent = t("tapOpen");
+  }
+  $$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; ls.set("lang", lang); applyLang(); }));
+
+  /* ---------------- STRING LIGHTS ---------------- */
+  function buildLights() {
+    const w = innerWidth, sag = 26, n = Math.max(9, Math.round(w / 70));
+    const colors = ["#ff4d5e", "#f3dca0", "#4ade80", "#ffb347", "#fff4e0"];
+    const y = x => 8 + sag * Math.sin(Math.PI * ((x % (w / 2)) / (w / 2)));
+    let path = "", bulbs = "";
+    for (let x = 0; x <= w; x += 6) path += (x ? "L" : "M") + x + " " + y(x).toFixed(1);
+    for (let i = 0; i < n; i++) { const x = (i + .5) * w / n; bulbs += `<span class="bulb" style="left:${x}px;top:${y(x) + 2}px;--c:${colors[i % 5]};--d:${2 + (i % 4) * .5}s;--dl:${-(i * .37)}s"></span>`; }
+    $("#lights").innerHTML = `<svg viewBox="0 0 ${w} 70" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="#1d2a22" stroke-width="2"/></svg>` + bulbs;
+  }
+  buildLights();
+  let lt; addEventListener("resize", () => { clearTimeout(lt); lt = setTimeout(buildLights, 150); });
+
+  /* ---------------- HOME: stats & clocks ---------------- */
+  function updateXmas() {
+    const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const d = Math.round((new Date(now.getFullYear(), 11, 25) - today) / 864e5);
+    const cnt = $("#xmasCount"), lab = $("#xmasLabel");
+    if (d > 0) { cnt.textContent = d; lab.textContent = t("statLeft"); }
+    else if (d === 0) { cnt.textContent = "🎄"; lab.textContent = t("xmasToday"); }
+    else { cnt.textContent = t("merry"); lab.textContent = t("xmasSeason"); }
+    $("#chapterDays").textContent = Math.max(0, Math.floor((today - new Date(2026, 7, 1)) / 864e5) + 1);
+  }
+  const fmt = tz => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(new Date());
+  function tick() { try { $("#clockID").textContent = fmt("Asia/Jakarta"); $("#clockTH").textContent = fmt("Asia/Bangkok"); } catch {} }
+  tick(); setInterval(tick, 15000);
+
+  /* ---------------- ROUTER ---------------- */
+  const ORDER = ["home", "days", "letter", "tree", "memories", "gift", "card"];
+  let current = "gate";
+  function go(name, push = true) {
+    if (!document.getElementById(name) || name === current) return;
+    const prev = document.getElementById(current);
+    prev.classList.add("is-leaving"); prev.classList.remove("is-active");
+    setTimeout(() => prev.classList.remove("is-leaving"), 800);
+    const next = document.getElementById(name);
+    next.scrollTop = 0; next.classList.add("is-active");
+    current = name; document.body.dataset.scene = name;
+    $$(".dot").forEach(d => d.dataset.go === name ? d.setAttribute("aria-current", "step") : d.removeAttribute("aria-current"));
+    if (push) history.pushState({ s: name }, "", "#" + name);
+  }
+  document.addEventListener("click", e => { const el = e.target.closest("[data-go]"); if (el) { e.preventDefault(); go(el.dataset.go); } });
+  addEventListener("popstate", e => { const s = (e.state && e.state.s) || location.hash.slice(1); if (ORDER.includes(s) && current !== "gate") go(s, false); });
+
+  /* ---------------- GATE: shakeable snow globe ---------------- */
+  const globe = $("#globe"), gwrap = $("#globeWrap"), gcv = $("#globeSnow"), gx = gcv.getContext("2d");
+  let gW = 0, gH = 0, gFlakes = [], shake = 0, entered = false;
+  function gSize() { const r = globe.getBoundingClientRect(); gW = gcv.width = r.width * 2; gH = gcv.height = r.height * 2; gFlakes = Array.from({ length: 70 }, () => ({ x: Math.random() * gW, y: Math.random() * gH, r: 2 + Math.random() * 4, vx: 0, vy: .6 + Math.random() })); }
+  function gStep() {
+    if (entered) return; requestAnimationFrame(gStep);
+    gx.clearRect(0, 0, gW, gH); gx.fillStyle = "rgba(255,255,255,.9)";
+    for (const f of gFlakes) {
+      f.vy += .02; f.vx *= .96; f.vy = Math.min(f.vy, 1.6 + shake / 20);
+      f.x += f.vx; f.y += f.vy;
+      if (f.y > gH * .8) { f.y = gH * .8; f.vy = 0; f.vx = 0; }
+      if (f.x < 0) f.x = gW; if (f.x > gW) f.x = 0;
+      gx.beginPath(); gx.arc(f.x, f.y, f.r, 0, 6.3); gx.fill();
+    }
+    shake = Math.max(0, shake - .25); $("#shakeFill").style.width = Math.min(100, shake) + "%";
+  }
+  function agitate(power) {
+    shake = Math.min(110, shake + power);
+    for (const f of gFlakes) { f.vx += (Math.random() - .5) * power * .9; f.vy -= Math.random() * power * .6; }
+    gwrap.classList.add("shaking"); clearTimeout(agitate.t); agitate.t = setTimeout(() => gwrap.classList.remove("shaking"), 220);
+    if (shake >= 100) enter();
+  }
+  let last = null;
+  globe.addEventListener("pointerdown", e => { last = { x: e.clientX, y: e.clientY }; globe.setPointerCapture(e.pointerId); agitate(6); });
+  globe.addEventListener("pointermove", e => { if (!last) return; const d = Math.hypot(e.clientX - last.x, e.clientY - last.y); last = { x: e.clientX, y: e.clientY }; if (d > 2) agitate(Math.min(d / 6, 8)); });
+  globe.addEventListener("pointerup", () => last = null);
+  globe.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); agitate(35); } });
+  addEventListener("devicemotion", e => { const a = e.accelerationIncludingGravity; if (current === "gate" && a && Math.abs(a.x) + Math.abs(a.y) > 25) agitate(10); });
+  gSize(); gStep();
+  function enter() {
+    if (entered) return; entered = true;
+    Music.start();
+    const r = globe.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 90);
+    const target = ORDER.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+    setTimeout(() => { go(target, false); history.replaceState({ s: target }, "", "#" + target); }, 250);
+  }
+  $("#enterBtn").addEventListener("click", enter);
+
+  /* ---------------- 12 DAYS ---------------- */
+  const opened = new Set(ls.get("doors", []));
+  const doorColors = [["#a3162a", "#6b0a14"], ["#1f6b43", "#0b3f24"], ["#b8862f", "#7a5518"]];
+  const decos = ["❄️", "🎀", "⭐", "🔔", "🍬", "🌟", "🎄", "☃️", "🕯️", "🦌", "🍪", "💝"];
+  function renderAdvent() {
+    $("#advent").innerHTML = TWELVE_DAYS.map(([ic, en, th], i) => {
+      const [c1, c2] = doorColors[i % 3];
+      return `<div class="door${opened.has(i) ? " open" : ""}" data-door="${i}" role="button" tabindex="0" aria-label="Door ${i + 1}">
+        <div class="door__inside"><span class="ic">${ic}</span><p>${lang === "th" ? th : en}</p></div>
+        <div class="door__front" style="--c1:${c1};--c2:${c2}"><span class="door__deco">${decos[i]}</span><span class="door__num">${i + 1}</span></div>
+      </div>`;
+    }).join("");
+    $("#adventBar").style.width = (opened.size / 12 * 100) + "%";
+    $("#adventCount").textContent = `${opened.size} / 12`;
+  }
+  function openDoor(el) {
+    const i = +el.dataset.door; if (opened.has(i)) return;
+    opened.add(i); ls.set("doors", [...opened]); el.classList.add("open");
+    const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 16, true); Music.ding(i);
+    $("#adventBar").style.width = (opened.size / 12 * 100) + "%"; $("#adventCount").textContent = `${opened.size} / 12`;
+    if (opened.size === 12) setTimeout(() => burst(innerWidth / 2, innerHeight / 2, 120), 500);
+  }
+  $("#advent").addEventListener("click", e => { const d = e.target.closest(".door"); if (d) openDoor(d); });
+  $("#advent").addEventListener("keydown", e => { const d = e.target.closest(".door"); if (d && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDoor(d); } });
+
+  /* ---------------- LETTERS ---------------- */
+  let letterShown = false;
+  function openEnvelope(env, paper, onDone) {
+    if (env.dataset.done) return; env.dataset.done = 1;
+    env.classList.add("open");
+    const r = env.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .6, 30, true);
+    setTimeout(() => env.classList.add("gone"), 1300);
+    setTimeout(() => {
+      env.parentElement.style.display = "none"; paper.classList.add("show");
+      const lines = $$(".ln", paper);
+      lines.forEach((p, i) => setTimeout(() => p.classList.add("in"), 400 + i * 600));
+      setTimeout(onDone || (() => {}), 400 + lines.length * 600);
+    }, 1900);
+  }
+  const envNew = $("#envNew"), envOld = $("#envOld");
+  const openNew = () => openEnvelope(envNew, $("#paperNew"), () => { letterShown = true; $("#letterNext").classList.add("show"); });
+  const openOld = () => openEnvelope(envOld, $("#paperOld"));
+  envNew.addEventListener("click", openNew); envOld.addEventListener("click", openOld);
+  [[envNew, openNew], [envOld, openOld]].forEach(([el, fn]) => el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } }));
+  $$("[data-tab]").forEach(b => b.addEventListener("click", () => {
+    $$("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === b));
+    $$("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab);
+  }));
+
+  /* ---------------- TREE ---------------- */
+  const SLOTS = [[50, 26], [38, 41], [62, 40], [28, 57], [50, 53], [72, 56], [32, 77], [52, 74], [70, 78], [18, 79]].slice(0, ORNAMENTS.length);
+  const hung = ls.get("tree", []);
+  const stage = $("#treeStage");
+  $("#slots").innerHTML = SLOTS.map(([x, y], i) => `<div class="slot" data-slot="${i}" style="left:${x}%;top:${y}%"></div>`).join("");
+  $("#tray").innerHTML = ORNAMENTS.map(([c], i) => `<button data-orn="${i}" aria-label="Ornament ${i + 1}"><span class="orn" style="--oc:${c}"></span></button>`).join("");
+  function placeOrn(i, slot) {
+    const s = $(`[data-slot="${slot}"]`); s.classList.add("filled");
+    s.innerHTML = `<span class="orn" style="--oc:${ORNAMENTS[i][0]}"></span>`;
+    $(`[data-orn="${i}"]`).classList.add("used");
+  }
+  function renderWords() {
+    $("#words").innerHTML = hung.map(i => `<span class="word">${lang === "th" ? ORNAMENTS[i][2] : ORNAMENTS[i][1]}</span>`).join("");
+    if (hung.length === ORNAMENTS.length) { stage.classList.add("done"); $("#treeDone").classList.add("show"); }
+  }
+  hung.forEach((i, k) => placeOrn(i, k)); renderWords();
+  $("#tray").addEventListener("click", e => {
+    const b = e.target.closest("[data-orn]"); if (!b || b.classList.contains("used")) return;
+    const i = +b.dataset.orn, slot = hung.length; if (slot >= SLOTS.length) return;
+    const from = b.querySelector(".orn").getBoundingClientRect(), to = $(`[data-slot="${slot}"]`).getBoundingClientRect();
+    b.classList.add("used");
+    const fly = document.createElement("span");
+    fly.className = "orn orn-fly"; fly.style.setProperty("--oc", ORNAMENTS[i][0]);
+    Object.assign(fly.style, { left: from.left + "px", top: from.top + "px", width: from.width + "px", height: from.height + "px" });
+    document.body.appendChild(fly);
+    requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(fly.style, { left: to.left + "px", top: to.top + "px", width: to.width + "px", height: to.height + "px" })));
+    hung.push(i); ls.set("tree", hung);
+    setTimeout(() => {
+      fly.remove(); placeOrn(i, slot); Music.ding(slot + 2);
+      burst(to.left + to.width / 2, to.top + to.height / 2, 10, true);
+      toast(t("ornWord")(lang === "th" ? ORNAMENTS[i][2] : ORNAMENTS[i][1]));
+      renderWords();
+      if (hung.length === ORNAMENTS.length) {
+        const sr = $(".tree-star").getBoundingClientRect();
+        setTimeout(() => { burst(sr.left + sr.width / 2, sr.top + sr.height / 2, 120); Music.chime(); }, 500);
+      }
+    }, 780);
+  });
+
+  /* ---------------- MEMORIES + LIGHTBOX ---------------- */
+  const rots = [-3, 2.5, -1.5, 3, -2.5, 1.5];
+  $("#polaroids").innerHTML = MEMORIES.map((m, i) => `
+    <button class="polaroid" data-idx="${i}" style="--r:${rots[i]}deg;--sd:${-i * 1.1}s" aria-label="Open memory ${i + 1}">
+      <span class="pin"></span><img src="${m.src}" alt="Memory ${i + 1}" loading="lazy" />
+      <span class="num">${i + 1} / ${MEMORIES.length}</span><figcaption>${m.cap}</figcaption>
+    </button>`).join("");
+  const lb = $("#lightbox"), lbImg = $("#lbImg");
+  let idx = -1, lastFocus = null;
+  function show(i) {
+    idx = (i + MEMORIES.length) % MEMORIES.length; lbImg.style.opacity = 0;
+    setTimeout(() => { lbImg.src = MEMORIES[idx].src; lbImg.alt = "Memory " + (idx + 1); $("#lbCap").textContent = MEMORIES[idx].cap; $("#lbCount").textContent = `${idx + 1} / ${MEMORIES.length}`; }, 120);
+  }
+  lbImg.addEventListener("load", () => lbImg.style.opacity = 1);
+  function closeLb() { lb.classList.remove("open"); idx = -1; lastFocus && lastFocus.focus(); }
+  $("#polaroids").addEventListener("click", e => { const p = e.target.closest(".polaroid"); if (p) { lastFocus = p; show(+p.dataset.idx); lb.classList.add("open"); $(".lb-close").focus(); } });
+  $$("[data-close]", lb).forEach(b => b.addEventListener("click", closeLb));
+  $("#lbPrev").addEventListener("click", () => show(idx - 1));
+  $("#lbNext").addEventListener("click", () => show(idx + 1));
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb(); if (e.key === "ArrowRight") show(idx + 1); if (e.key === "ArrowLeft") show(idx - 1);
+  });
+  let sx = null;
+  lb.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
+  lb.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); sx = null; });
+
+  /* ---------------- GIFT ---------------- */
+  const giftBtn = $("#giftBtn"), count = $("#count"), reveal = $("#reveal"), gstage = $("#giftStage"), tap = $("#giftTap");
+  let giftOpened = false, timers = [];
+  function resetGift() {
+    timers.forEach(clearTimeout); timers = []; giftOpened = false; giftBtn.disabled = false;
+    giftBtn.classList.remove("shake", "open"); gstage.classList.remove("opened");
+    reveal.classList.remove("show"); count.innerHTML = ""; tap.textContent = t("tapOpen"); tap.style.display = "";
+  }
+  giftBtn.addEventListener("click", () => {
+    if (giftOpened) return; giftOpened = true; giftBtn.disabled = true;
+    giftBtn.classList.add("shake"); tap.textContent = t("opening");
+    [3, 2, 1].forEach((n, i) => timers.push(setTimeout(() => { count.innerHTML = `<span>${n}</span>`; Music.ding(n); }, 450 + i * 650)));
+    timers.push(setTimeout(() => {
+      count.innerHTML = ""; giftBtn.classList.remove("shake"); giftBtn.classList.add("open"); gstage.classList.add("opened");
+      tap.textContent = t("opened");
+      const r = giftBtn.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 3, 140); Music.chime();
+      timers.push(setTimeout(() => { reveal.classList.add("show"); tap.style.display = "none"; }, 900));
+    }, 450 + 3 * 650));
+  });
+  $("#replayGift").addEventListener("click", resetGift);
+
+  /* ---------------- WISH LANTERN ---------------- */
+  const sky = $("#wishSky");
+  for (let i = 0; i < 30; i++) { const s = document.createElement("span"); s.className = "star"; s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 70}%;--d:${2 + Math.random() * 3}s;animation-delay:${-Math.random() * 3}s`; sky.appendChild(s); }
+  const wishes = ls.get("wishes", []);
+  function renderWishCount() { $("#wishList").textContent = wishes.length ? t("wishCount")(wishes.length) : ""; }
+  $("#wishBtn").addEventListener("click", () => {
+    const v = $("#wishInput").value.trim();
+    if (!v) { toast(t("wishEmpty")); $("#wishInput").focus(); return; }
+    wishes.push({ text: v, at: new Date().toISOString() }); ls.set("wishes", wishes);
+    const l = document.createElement("span"); l.className = "lantern"; l.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+    sky.appendChild(l); setTimeout(() => l.remove(), 6200);
+    $("#wishInput").value = ""; $("#wishDone").classList.add("show"); renderWishCount(); Music.chime();
+  });
+
+  /* ---------------- FINAL ---------------- */
+  const toastEl = $("#toast"); let tt;
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove("show"), 2600); }
+  $("#replayAll").addEventListener("click", () => { history.replaceState(null, "", location.pathname); location.reload(); });
+  $("#downloadCard").addEventListener("click", downloadCard);
+  async function downloadCard() {
+    toast(t("making"));
+    try { await Promise.all(['italic 600 52px "Playfair Display"', '400 30px "Noto Sans Thai"', '600 46px "Noto Sans Thai"', '700 50px "Caveat"'].map(f => document.fonts.load(f, "สุขสันต์ Aa"))); } catch {}
+    const W = 1080, H = 1500, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#0f3b24"); g.addColorStop(1, "#06170f"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    [[W, 0, "rgba(215,181,109,.28)"], [0, H, "rgba(163,22,42,.45)"]].forEach(([cx, cy, col]) => { const rg = x.createRadialGradient(cx, cy, 0, cx, cy, 700); rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = rg; x.fillRect(0, 0, W, H); });
+    for (let i = 0; i < 140; i++) { x.fillStyle = `rgba(247,242,232,${Math.random() * .5 + .15})`; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, Math.random() * 3 + .6, 0, 7); x.fill(); }
+    x.strokeStyle = "rgba(215,181,109,.55)"; x.lineWidth = 2; rr(x, 36, 36, W - 72, H - 72, 30); x.stroke();
+    const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = "images/christmas-room.jpg"; });
+    const px = 90, py = 90, pw = W - 180, ph = 470;
+    if (img) {
+      x.save(); x.fillStyle = "#fbf7ef"; x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 30; rr(x, px - 14, py - 14, pw + 28, ph + 70, 8); x.fill(); x.restore();
+      x.save(); rr(x, px, py, pw, ph, 4); x.clip(); const s = Math.max(pw / img.width, ph / img.height); x.drawImage(img, px + (pw - img.width * s) / 2, py + (ph - img.height * s) / 2, img.width * s, img.height * s); x.restore();
+      x.fillStyle = "#5a1a20"; x.font = '700 40px "Caveat"'; x.textAlign = "center"; x.fillText("our 2nd Christmas 🎄 2025 → 2026", W / 2, py + ph + 44); x.textAlign = "left";
+    }
+    let y = py + ph + 130;
+    x.fillStyle = "#F7F2E8"; x.font = '600 46px "Noto Sans Thai"'; x.fillText("สุขสันต์วันคริสต์มาส", 96, y);
+    y += 66; x.font = 'italic 600 52px "Playfair Display"'; const gr = x.createLinearGradient(96, 0, 900, 0); gr.addColorStop(0, "#f3dca0"); gr.addColorStop(1, "#D7B56D"); x.fillStyle = gr; x.fillText("my baby panutsaya kumpru ❤️", 96, y);
+    y += 62; x.font = '400 29px "Noto Sans Thai"'; x.fillStyle = "rgba(247,242,232,.86)";
+    ["ที่รักของฉัน", "ขอบคุณที่เป็นคนโปรดของฉันนะ ฉันรู้สึกขอบคุณที่มีคุณ ขอบคุณในความจริงใจของคุณ ความพยายามของคุณ และวิธีที่คุณสู้ไม่ถอยเสมอมา", "คริสต์มาสปีนี้ ฉันขอให้คุณมีวันที่สงบสุข มีค่ำคืนที่อบอุ่น และมีหัวใจที่รู้สึกปลอดภัย ไม่ว่าจะเกิดอะไรขึ้นก็ตาม ฉันอยากให้คุณจำไว้ว่า ฉันจะรักคุณเสมอ จะอยู่เคียงข้างคุณเสมอ จะรอคอยคุณเสมอ และคุณจะมีฉันอยู่ด้วยตลอดไป... อย่าคิดว่าคุณอยู่ตัวคนเดียวเลยนะ"].forEach(par => { y = wrap(x, par, 96, y, W - 192, 46) + 14; });
+    x.font = '700 50px "Caveat"'; x.fillStyle = "#f3dca0"; x.fillText("— your baby, william luvianus", 96, y + 30);
+    x.font = '500 22px Inter'; x.fillStyle = "rgba(247,242,232,.6)"; x.fillText("⭐ Made with love • Christmas 2026", 96, H - 78); x.textAlign = "right"; x.fillText("🇮🇩 🤍 🇹🇭", W - 96, H - 78);
+    const a = document.createElement("a"); a.download = "MerryChristmas_2026.png"; a.href = c.toDataURL("image/png"); a.click();
+    toast(t("downloaded"));
+  }
+  function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  function wrap(x, text, left, y, max, lh) {
+    const parts = (window.Intl && Intl.Segmenter) ? [...new Intl.Segmenter("th", { granularity: "word" }).segment(text)].map(s => s.segment) : Array.from(text);
+    let line = "";
+    for (const p of parts) { const tt2 = line + p; if (x.measureText(tt2).width > max && line) { x.fillText(line.trim(), left, y); y += lh; line = p.trimStart(); } else line = tt2; }
+    if (line) { x.fillText(line.trim(), left, y); y += lh; }
+    return y;
+  }
+
+  /* ---------------- SNOW ---------------- */
+  const Snow = (() => {
+    const cv = $("#snow"), x = cv.getContext("2d");
+    let W, H, flakes = [], on = ls.get("snow", true), wind = 0, wt = 0;
+    const mk = any => { const z = Math.random(); return { x: Math.random() * W, y: any ? Math.random() * H : -10, z, r: .8 + z * 3.2, s: .35 + z * 1.4, w: Math.random() * 6.28, ws: .005 + Math.random() * .015, a: .35 + z * .55 }; };
+    function size() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cv.style.width = W + "px"; cv.style.height = H + "px"; x.setTransform(d, 0, 0, d, 0, 0); flakes = Array.from({ length: Math.min(170, Math.max(50, Math.floor(W * H / 11000))) }, () => mk(true)); }
+    function step() {
+      requestAnimationFrame(step); x.clearRect(0, 0, W, H); if (!on) return;
+      wt += .003; wind = Math.sin(wt) * .5;
+      for (const f of flakes) {
+        f.w += f.ws; f.y += f.s; f.x += Math.sin(f.w) * .4 + wind * (.3 + f.z);
+        if (f.y > H + 10) Object.assign(f, mk(false)); if (f.x < -10) f.x = W + 10; if (f.x > W + 10) f.x = -10;
+        x.beginPath(); x.fillStyle = `rgba(247,242,232,${f.a})`; x.arc(f.x, f.y, f.r, 0, 6.283); x.fill();
+      }
+    }
+    function set(v) { on = v; ls.set("snow", v); cv.style.opacity = v ? 1 : 0; $("#snowToggle").setAttribute("aria-pressed", v); }
+    size(); addEventListener("resize", size); set(on); step();
+    return { toggle: () => set(!on) };
+  })();
+  $("#snowToggle").addEventListener("click", Snow.toggle);
+
+  /* ---------------- FX burst ---------------- */
+  const fx = $("#fx"), fc = fx.getContext("2d"); let parts = [], fxOn = false;
+  function fxSize() { const d = Math.min(devicePixelRatio || 1, 2); fx.width = innerWidth * d; fx.height = innerHeight * d; fx.style.width = innerWidth + "px"; fx.style.height = innerHeight + "px"; fc.setTransform(d, 0, 0, d, 0, 0); }
+  fxSize(); addEventListener("resize", fxSize);
+  const GLY = ["❤", "✦", "★", "❄", "✧"], COLS = ["#ff4d5e", "#f3dca0", "#D7B56D", "#ffffff", "#4ade80", "#ff8fa3"];
+  function burst(cx, cy, n = 40, soft = false) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, sp = (soft ? 2 : 4) + Math.random() * (soft ? 4 : 9);
+      parts.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (soft ? 2 : 5), g: .16 + Math.random() * .1, life: 1, dec: .01 + Math.random() * .014, ch: GLY[i % 5], c: COLS[Math.floor(Math.random() * 6)], s: 10 + Math.random() * 16, r: Math.random() * 6, vr: (Math.random() - .5) * .25 });
+    }
+    if (!fxOn) { fxOn = true; requestAnimationFrame(fxStep); }
+  }
+  function fxStep() {
+    fc.clearRect(0, 0, innerWidth, innerHeight); parts = parts.filter(p => p.life > 0);
+    for (const p of parts) {
+      p.vy += p.g; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= p.dec;
+      fc.save(); fc.globalAlpha = Math.max(p.life, 0); fc.translate(p.x, p.y); fc.rotate(p.r); fc.fillStyle = p.c; fc.font = `${p.s}px serif`; fc.textAlign = "center"; fc.textBaseline = "middle"; fc.fillText(p.ch, 0, 0); fc.restore();
+    }
+    if (parts.length) requestAnimationFrame(fxStep); else { fxOn = false; fc.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  document.addEventListener("pointerdown", e => { if (current === "gate" || e.target.closest("button,a,textarea,.lightbox,.envelope,.door,[role=button]")) return; burst(e.clientX, e.clientY, 14, true); });
+
+  /* ---------------- MUSIC ----------------
+     music/christmas.mp3 is used if present; otherwise a soft music-box "Jingle Bells" (public domain). */
+  const Music = (() => {
+    const btn = $("#musicToggle"), audio = $("#bgm");
+    let on = ls.get("music", true), useFile = null, ac = null, master = null, timer = null, loopStart = 0, ti = 0;
+    const N = { C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880, B5: 987.77, C6: 1046.5, C3: 130.81, F3: 174.61, G3: 196 };
+    const verse = [["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],["E5",1],["G5",1],["C5",1.5],["D5",.5],["E5",4],["F5",1],["F5",1],["F5",1.5],["F5",.5],["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5]];
+    const MELODY = [...verse, ["E5",1],["D5",1],["D5",1],["E5",1],["D5",2],["G5",2], ...verse, ["G5",1],["G5",1],["F5",1],["D5",1],["C5",4], [null,2]];
+    const BASS = ["C3","C3","C3","C3","F3","C3","G3","G3","C3","C3","C3","C3","F3","C3","G3","C3",null];
+    const BEAT = .34, timeline = []; let tsum = 0;
+    MELODY.forEach(([n, d]) => { timeline.push({ t: tsum, n, d }); tsum += d; });
+    const LOOP = tsum;
+    BASS.forEach((n, b) => n && timeline.push({ t: b * 4, n, d: 3.5, bass: true }));
+    timeline.sort((a, b) => a.t - b.t);
+    function ensureAC() {
+      if (ac) return; ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.gain.value = 0;
+      const delay = ac.createDelay(), fb = ac.createGain(), wet = ac.createGain(); delay.delayTime.value = .27; fb.gain.value = .28; wet.gain.value = .35;
+      master.connect(ac.destination); master.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(ac.destination);
+    }
+    function bell(freq, when, dur, vol, dest) {
+      [[1, 1], [2, .35], [3.01, .12], [4.2, .05]].forEach(([m, a]) => {
+        const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = freq * m;
+        g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(vol * a, when + .008); g.gain.exponentialRampToValueAtTime(.0001, when + Math.min(dur, 1.8) / (m > 1 ? 1.6 : 1) + .25);
+        o.connect(g); g.connect(dest || master); o.start(when); o.stop(when + dur + .4);
+      });
+    }
+    function schedule() {
+      for (;;) { const ev = timeline[ti], when = loopStart + ev.t * BEAT; if (when > ac.currentTime + .5) break;
+        if (ev.n) bell(N[ev.n], when, ev.d * BEAT, ev.bass ? .09 : .16); ti++; if (ti >= timeline.length) { ti = 0; loopStart += LOOP * BEAT; } }
+    }
+    function synthPlay() { ensureAC(); ac.resume(); master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(.8, ac.currentTime, .3); if (!timer) { loopStart = ac.currentTime + .15; ti = 0; timer = setInterval(schedule, 120); schedule(); } }
+    function synthStop() { if (!ac) return; master.gain.setTargetAtTime(0, ac.currentTime, .2); clearInterval(timer); timer = null; }
+    async function play() { if (useFile !== false) { try { audio.volume = .55; await audio.play(); useFile = true; return; } catch { useFile = false; } } synthPlay(); }
+    audio.addEventListener("error", () => { useFile = false; if (on && entered) synthPlay(); });
+    function set(v) { on = v; ls.set("music", v); btn.setAttribute("aria-pressed", v); v ? play() : (audio.pause(), synthStop()); }
+    btn.addEventListener("click", () => set(!on));
+    const SCALE = ["C5", "D5", "E5", "G5", "A5", "C6", "B5", "G5", "E5", "D5", "C6", "A5"];
+    return {
+      start() { if (on) set(true); },
+      ding(i) { if (!on) return; ensureAC(); bell(N[SCALE[i % SCALE.length]], ac.currentTime + .01, .6, .12, ac.destination); },
+      chime() { if (!on) return; ensureAC(); const n = ac.currentTime; ["C5", "E5", "G5", "C6"].forEach((k, i) => bell(N[k], n + i * .09, .8, .14, ac.destination)); }
+    };
+  })();
+
+  applyLang();
+})();
+</script>
+</body>
+</html>

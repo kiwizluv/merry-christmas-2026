@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Final Christmas card." />
+  <title>Final Card | MerryLove</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/pages/final.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+  <!-- Background -->
+  <div class="bg">
+    <div class="bg__gradient"></div>
+    <div class="bg__decor bg__decor--tl"></div>
+    <div class="bg__decor bg__decor--br"></div>
+  </div>
+
+  <!-- Snow -->
+  <canvas id="snowCanvas" class="snow"></canvas>
+
+  <!-- Music -->
+  <audio id="bgm" preload="auto" loop>
+    <source src="../assets/audio/christmas.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Header -->
+  <header class="nav">
+    <a href="landing.html" class="nav__brand">
+      <span class="nav__logo">🎄</span>
+      <span class="nav__text">MerryLove</span>
+    </a>
+
+    <nav class="nav__menu">
+      <a class="nav__link" href="letter.html">Letter</a>
+      <a class="nav__link" href="gallery.html">Gallery</a>
+      <a class="nav__link" href="surprise.html">Surprise</a>
+      <a class="nav__link" href="final.html" aria-current="page">Final</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button id="snowToggle" class="toggle" aria-pressed="true">
+        <span class="toggle__dot"></span>
+        <span class="toggle__label">Snow</span>
+      </button>
+
+      <button id="musicToggle" class="toggle" aria-pressed="false">
+        <span class="toggle__dot"></span>
+        <span class="toggle__label">Music</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <section class="final">
+      <div class="final__wrap">
+
+        <!-- Main Card -->
+        <div class="card glass final__card" id="cardToDownload">
+          <p class="final__badge">Final Card 🎄</p>
+
+          <h1 class="final__title">
+            สุขสันต์วันคริสต์มาส <span class="final__accent">my baby panutsaya kumpru</span> ❤️
+          </h1>
+
+          <p class="final__subtitle">
+            และนี่คือคำเตือนที่แสนอ่อนโยน... พิเศษสำหรับคุณคนเดียว
+          </p>
+
+          <div class="final__message">
+            <p>
+              ที่รักของฉัน
+            </p>
+
+            <p>
+              ขอบคุณที่เป็นคนโปรดของฉันนะ ฉันรู้สึกขอบคุณที่มีคุณ
+              ขอบคุณในความจริงใจของคุณ ความพยายามของคุณ
+              และวิธีที่คุณสู้ไม่ถอยเสมอมา
+            </p>
+
+            <p>
+              คริสต์มาสปีนี้ ฉันขอให้คุณมีวันที่สงบสุข มีค่ำคืนที่อบอุ่น
+              และมีหัวใจที่รู้สึกปลอดภัย ไม่ว่าจะเกิดอะไรขึ้นก็ตาม
+              ฉันอยากให้คุณจำไว้ว่า
+              <span class="hl">
+                ฉันจะรักคุณเสมอ จะอยู่เคียงข้างคุณเสมอ จะรอคอยคุณเสมอ
+                และคุณจะมีฉันอยู่ด้วยตลอดไป... อย่าคิดว่าคุณอยู่ตัวคนเดียวเลยนะ
+              </span>
+            </p>
+
+            <p>
+              ด้วยรักทั้งหมดที่มี,<br />
+              <span class="signature">— your baby, william luvianus</span>
+            </p>
+          </div>
+
+          <div class="final__stamp">
+            <span class="final__stampIcon">⭐</span>
+            <span class="final__stampText">Made with love • <span id="yearInline"></span></span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="card glass final__panel">
+          <h2 class="panel__title">What would you like to do?</h2>
+          <p class="panel__text">
+            You can replay the whole journey, copy the link, or download this card.
+          </p>
+
+          <div class="panel__actions">
+            <a class="btn btn--primary" href="landing.html">Replay</a>
+            <a class="btn btn--secondary" href="landing.html">Back to Start</a>
+
+            <button class="btn btn--secondary" id="copyLinkBtn" type="button">
+              Copy Link
+            </button>
+
+            <button class="btn btn--ghost" id="downloadBtn" type="button">
+              Download Card (PNG)
+            </button>
+          </div>
+
+          <p class="panel__note" id="statusText" aria-live="polite"></p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with love • <span id="year"></span></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/ui/snow.js"></script>
+  <script src="../js/ui/music.js"></script>
+
+  <script>
+    // Year
+    const y = new Date().getFullYear();
+    document.getElementById("year").textContent = y;
+    document.getElementById("yearInline").textContent = y;
+
+    const statusText = document.getElementById("statusText");
+
+    // Copy link
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        statusText.textContent = "Link copied! Send it to your favorite person 💛";
+      } catch (e) {
+        statusText.textContent = "Could not copy automatically. Please copy the URL from the address bar.";
+      }
+      setTimeout(() => (statusText.textContent = ""), 3000);
+    });
+
+    // Download card as PNG (simple canvas render)
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const canvas = document.createElement("canvas");
+      const w = 1200;
+      const h = 700;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+
+      // Background gradient
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#0B2D1A");
+      grad.addColorStop(1, "#071A11");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Card panel
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      roundRect(ctx, 80, 70, w - 160, h - 140, 28, true, false);
+
+      // Title
+      ctx.fillStyle = "#F7F2E8";
+      ctx.font = "700 54px 'Playfair Display', serif";
+      ctx.fillText(`สุขสันต์วันคริสต์มาส kiku❤️`, 130, 160);
+
+      // Message
+      ctx.font = "400 26px Inter, sans-serif";
+      ctx.fillStyle = "rgba(247,242,232,0.92)";
+
+      // Render Thai lines (simple)
+      let yy = 240;
+      yy = wrapTextReturnY(ctx, "ที่รักของฉัน", 130, yy, w - 260, 36) + 8;
+
+      yy = wrapTextReturnY(
+        ctx,
+        "ขอบคุณที่เป็นคนโปรดของฉันนะ ฉันรู้สึกขอบคุณที่มีคุณ ขอบคุณในความจริงใจของคุณ ความพยายามของคุณ และวิธีที่คุณสู้ไม่ถอยเสมอมา",
+        130, yy, w - 260, 36
+      ) + 8;
+
+      yy = wrapTextReturnY(
+        ctx,
+        "คริสต์มาสปีนี้ ฉันขอให้คุณมีวันที่สงบสุข มีค่ำคืนที่อบอุ่น และมีหัวใจที่รู้สึกปลอดภัย ไม่ว่าจะเกิดอะไรขึ้นก็ตาม ฉันอยากให้คุณจำไว้ว่า ฉันจะรักคุณเสมอ จะอยู่เคียงข้างคุณเสมอ จะรอคอยคุณเสมอ และคุณจะมีฉันอยู่ด้วยตลอดไป... อย่าคิดว่าคุณอยู่ตัวคนเดียวเลยนะ",
+        130, yy, w - 260, 36
+      ) + 10;
+
+      ctx.font = "600 26px Inter, sans-serif";
+      ctx.fillStyle = "#D7B56D";
+      ctx.fillText("— your baby, william luvianus", 130, 560);
+
+      // Footer stamp
+      ctx.font = "500 18px Inter, sans-serif";
+      ctx.fillStyle = "rgba(247,242,232,0.7)";
+      ctx.fillText(`Made with love • ${y}`, 130, 605);
+
+      // Download
+      const a = document.createElement("a");
+      a.download = `MerryChristmas_nunez.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+
+      statusText.textContent = "Downloaded! 💛";
+      setTimeout(() => (statusText.textContent = ""), 3000);
+    });
+
+    // Helpers
+    function wrapTextReturnY(ctx, text, x, y, maxWidth, lineHeight) {
+      const lines = breakLines(text, maxWidth, ctx);
+      for (const line of lines) {
+        ctx.fillText(line, x, y);
+        y += lineHeight;
+      }
+      return y;
+    }
+
+    // Thai-friendly line breaking: char-based (works for Thai)
+    function breakLines(text, maxWidth, ctx) {
+      const chars = Array.from(text);
+      const lines = [];
+      let line = "";
+      for (const ch of chars) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = ch;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+      const r = typeof radius === "number"
+        ? { tl: radius, tr: radius, br: radius, bl: radius }
+        : radius;
+
+      ctx.beginPath();
+      ctx.moveTo(x + r.tl, y);
+      ctx.lineTo(x + width - r.tr, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + r.tr);
+      ctx.lineTo(x + width, y + height - r.br);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - r.br, y + height);
+      ctx.lineTo(x + r.bl, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - r.bl);
+      ctx.lineTo(x, y + r.tl);
+      ctx.quadraticCurveTo(x, y, x + r.tl, y);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+  </script>
+</body>
+</html>

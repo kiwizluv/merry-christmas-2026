@@ -1,0 +1,139 @@
+/* =========================
+   ANIMATIONS
+   Subtle, elegant motion
+   ========================= */
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Fade / Slide Utilities ---------- */
+.fade-in {
+  animation: fadeIn var(--transition-slow) both;
+}
+
+.slide-up {
+  animation: slideUp var(--transition-slow) both;
+}
+
+.pop-in {
+  animation: popIn 0.5s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Subtle Floating ---------- */
+.float {
+  animation: floaty 4.6s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* ---------- Soft Glow Pulse ---------- */
+.glow {
+  animation: glowPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: var(--shadow-soft);
+  }
+  50% {
+    box-shadow: var(--shadow-soft), var(--shadow-glow-gold);
+  }
+}
+
+/* ---------- Shimmer (optional highlight) ---------- */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 60%
+  );
+  transform: translateX(-60%) rotate(10deg);
+  animation: shimmerMove 2.8s ease-in-out infinite;
+}
+
+@keyframes shimmerMove {
+  0%   { transform: translateX(-70%) rotate(10deg); opacity: 0; }
+  20%  { opacity: 1; }
+  60%  { opacity: 1; }
+  100% { transform: translateX(70%) rotate(10deg); opacity: 0; }
+}
+
+/* ---------- Gift Animations (Surprise Page) ---------- */
+.gift--shake {
+  animation: giftShake 0.55s ease-in-out;
+}
+
+@keyframes giftShake {
+  0%   { transform: rotate(0) scale(1); }
+  15%  { transform: rotate(-2deg) scale(1.01); }
+  30%  { transform: rotate(2deg) scale(1.01); }
+  45%  { transform: rotate(-2deg) scale(1.01); }
+  60%  { transform: rotate(2deg) scale(1.01); }
+  100% { transform: rotate(0) scale(1); }
+}
+
+/* When opened, lift the lid */
+.gift--open .gift__lid {
+  transform: translateY(-22px) rotate(-6deg);
+}
+
+.gift__lid,
+.gift__box,
+.gift__ribbon,
+.gift__bow {
+  transition: transform var(--transition-normal);
+}
+
+/* Countdown pulse */
+.countdown span {
+  animation: countdownPulse 0.65s ease-in-out infinite;
+}
+
+@keyframes countdownPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
+
+/* Sparkle wiggle */
+.reveal__sparkle {
+  animation: sparkle 1.6s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: translateY(0); opacity: 0.8; }
+  50%      { transform: translateY(-6px); opacity: 1; }
+}

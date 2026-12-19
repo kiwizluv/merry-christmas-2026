@@ -1,0 +1,142 @@
+/* =========================
+   GALLERY PAGE STYLES
+   ========================= */
+
+.gallery {
+  padding: var(--space-2xl) 0 var(--space-3xl);
+}
+
+.gallery__header {
+  max-width: 760px;
+  margin: 0 auto var(--space-xl);
+  text-align: center;
+}
+
+.gallery__badge {
+  margin: 0 auto var(--space-md);
+}
+
+.gallery__title {
+  font-size: var(--font-size-h1);
+  margin-bottom: var(--space-xs);
+}
+
+.gallery__subtitle {
+  margin: 0 auto;
+  max-width: 560px;
+}
+
+/* ---------- Grid ---------- */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+/* Photo Card Button */
+.photo-card {
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(215, 181, 109, 0.28);
+  box-shadow: var(--shadow-soft), var(--shadow-glow-gold);
+}
+
+.photo-card:active {
+  transform: translateY(0);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.05) contrast(1.05);
+  transform: scale(1.02);
+  transition: transform var(--transition-normal), filter var(--transition-normal);
+}
+
+.photo-card:hover img {
+  transform: scale(1.06);
+  filter: saturate(1.12) contrast(1.08);
+}
+
+/* Overlay */
+.photo-card__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-primary);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.05),
+    rgba(0, 0, 0, 0.55)
+  );
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.photo-card:hover .photo-card__overlay {
+  opacity: 1;
+}
+
+/* ---------- Actions ---------- */
+.gallery__actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+/* ---------- Modal tweaks (works with components.css modal) ---------- */
+.modal__content {
+  padding: 14px;
+}
+
+.modal__content img {
+  max-height: 72vh;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .photo-card img {
+    height: 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery__title {
+    font-size: 2.1rem;
+  }
+
+  .gallery__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .photo-card img {
+    height: 260px;
+  }
+}
